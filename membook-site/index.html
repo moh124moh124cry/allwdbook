@@ -12,10 +12,81 @@ header>a{min-width:0}
 .profile-link img{display:block;width:38px;height:38px;flex:none;border-radius:50%;object-fit:cover}
 @media(max-width:440px){.profile-link{gap:5px}.profile-link img{width:clamp(28px,8.5vw,36px);height:clamp(28px,8.5vw,36px)}}
 @media(max-width:360px){header{gap:5px}header .logo{font-size:clamp(17px,5.6vw,21px)}header .profile-link{font-size:11px}}
+
+/* Compact market information: no additional images, libraries or backend storage. */
+.coin .body{padding:clamp(13px,3.7vw,22px)}
+.coin-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.coin-heading h2{font-size:clamp(25px,5vw,34px);margin:0;overflow-wrap:anywhere}
+.coin-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:8px 0 14px}
+.coin-meta time{font-weight:600;color:#56514a}
+.market-panel{margin:16px 0 18px;background:#fff9eb;border:1.5px solid #191919;border-radius:12px;padding:12px}
+.market-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.market-head h3,.coin-story h3{font-size:15px;margin:0}
+.market-head button{font-size:12px;padding:6px 8px;border-width:1.5px;background:#fff;white-space:normal}
+.market-status{margin:9px 0;color:#5a5040;font-size:12px;line-height:1.4}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.market-cell{padding:9px 8px;background:#fff;border:1px solid #e1dacc;border-radius:8px;min-width:0}
+.market-cell span{display:block;font-size:11px;line-height:1.35;font-weight:700;color:#635d52;overflow-wrap:anywhere}
+.market-cell strong{display:block;font-size:clamp(13px,3.5vw,17px);line-height:1.25;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.market-cell strong[data-sign="positive"]{color:#137b42}
+.market-cell strong[data-sign="negative"]{color:#b32636}
+.market-note{font-size:11px;color:#625d52;margin:9px 0 0;line-height:1.4;overflow-wrap:anywhere}
+.market-note a{font-weight:bold;text-underline-offset:2px}
+.chart-details{border-top:1px solid #d9d1c1;margin-top:12px;padding-top:10px}
+.chart-details summary{font-weight:800;font-size:13px;cursor:pointer}
+.chart-details iframe{width:100%;height:350px;border:1px solid #e1dacc;border-radius:8px;margin-top:10px;background:#fff}
+.chart-details p{font-size:12px;color:#625d52;margin:8px 0;line-height:1.5}
+.chart-details a{font-size:12px;font-weight:700;display:inline-block;margin-top:8px}
+.coin-story{padding:13px 0;border-top:1px solid #e1dacc}
+.coin-story p{font-size:14px;line-height:1.55;margin:8px 0 0;color:#514b40}
+.contract-title{font-size:12px;font-weight:bold;display:block;margin:7px 0}
+.contract-row{display:flex;gap:6px;align-items:stretch;min-width:0}
+.address{font-family:monospace;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #ded6c6;border-radius:8px;line-height:1.6;direction:ltr;text-align:left}
+.address.expanded{white-space:normal;overflow-wrap:anywhere}
+.contract-row button,.coin-actions button{font-size:12px;white-space:normal;padding:8px 10px;border-width:1.5px;line-height:1.25}
+.coin-actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.coin-actions button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px}
+.coin-actions button[aria-pressed="true"]{background:#ffda43}
+.coin-actions button svg{width:16px;height:16px;flex:none;stroke-width:1.7;fill:none;stroke:currentColor}
+.coin-actions button[aria-pressed="true"] svg{fill:#191919}
+.share-result{font-size:12px;overflow-wrap:anywhere;margin:6px 0;font-weight:bold}
+.coin-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.coin-links .btn{font-size:14px;text-align:center;flex:1}
+.coin-links .explorer{font-weight:bold;font-size:12px;text-underline-offset:2px}
+.coin button:focus-visible,.chart-details summary:focus-visible,.coin a:focus-visible{outline:3px solid #8154db;outline-offset:3px}
+[dir=rtl] .market-cell strong{direction:ltr;text-align:right}
+@media(max-width:360px){.market-panel{padding:9px}.market-cell{padding:8px 6px}.coin-heading{flex-wrap:wrap}.contract-row{flex-wrap:wrap}.contract-row .address{flex-basis:100%}}
 </style>
 <header><div class="logo">MEM<b>ϟ</b>BOOK</div><div class="language-control" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="ar" lang="ar" dir="rtl">العربية</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="hi" lang="hi">हिन्दी</option><option value="id" lang="id">Bahasa Indonesia</option><option value="vi" lang="vi">Tiếng Việt</option><option value="tr" lang="tr">Türkçe</option><option value="ko" lang="ko">한국어</option></select></div><a class="profile-link" href="https://pump.fun/profile/EBqGJrNNxiUiW8pkEdHVMGYGrZkwfg6utdUWUuuwMqvg"><img src="data:image/webp;base64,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" width="38" height="38" alt=""><span>WorldMemeFlash ↗</span></a></header>
 <nav><button aria-current="true" class="active" data-filter="Home">Home</button><button data-filter="Politics">Politics</button><button data-filter="Sports">Sports</button><button data-filter="Viral Trends">Viral Trends</button><button data-filter="All Coins">All Coins</button></nav>
-<main><section class="hero"><svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comic style global culture banner"><defs><pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" opacity=".15"/></pattern></defs><rect width="1200" height="620" fill="#ffda43"/><path d="M600 310 0 0H230ZM600 310 500 0H700ZM600 310 1000 0H1200ZM600 310 1200 450V620ZM600 310 650 620H400ZM600 310 0 620V420Z" fill="#fff4b0"/><rect width="1200" height="620" fill="url(#d)"/><g stroke="#191919" stroke-width="8"><circle cx="930" cy="300" r="220" fill="#b9ed63"/><circle cx="930" cy="300" r="165" fill="#a88aff"/><path d="M765 300h330M930 135v330M930 135q-180 165 0 330M930 135q180 165 0 330" fill="none"/><path d="M930 70 815 310h105l-35 240 165-290H945l70-190Z" fill="#ffda43"/><circle cx="1110" cy="500" r="65" fill="white"/><path d="m1110 465 34 25-13 40h-42l-13-40Z" fill="#191919"/></g><g font-family="Arial" font-weight="900" fill="#191919"><text x="55" y="150" font-size="28" data-i="21">GLOBAL CULTURE / SOLANA</text><text x="50" y="270" font-size="100" font-style="italic" data-i="22">NEWS.</text><text x="50" y="380" font-size="100" font-style="italic" data-i="23">MEMES.</text><text x="50" y="490" font-size="100" font-style="italic" data-i="24">BOOM!</text></g></svg><p data-i="6">When the world makes news, we make memes.</p><button class="btn" data-filter="All Coins"><span data-i="7">Explore coins ↗</span></button></section><div class="ticker"><span>⚡ MEMBOOK ★ $AMMI — AMMI BLUE ★ SOLANA ★ WORLDMEMEFLASH ★ MEMBOOK ★ $AMMI</span></div><strong data-i="8">EXPLORE THE WORLD</strong><div class="categories"><button data-filter="Politics">🏛️ <span data-i="2">Politics</span></button><button data-filter="Sports">🏆 <span data-i="3">Sports</span></button><button data-filter="Viral Trends">⚡ <span data-i="4">Viral Trends</span></button></div><section id="collection"><small data-i="9">THE COLLECTION · 01 LAUNCH</small><h1 id="heading">Latest launches</h1><div class="cards"><article class="coin" id="ammi"><img src="https://membook.pages.dev/ammi.jpg" alt="Ammi Blue" onerror="this.hidden=true"><div class="body"><span class="tag">#001 · <span data-i="11">VIRAL TRENDS</span></span><h2>Ammi Blue</h2><strong>$AMMI · SOLANA</strong><p data-i="12">The first chapter of MemBook.</p><div class="address" id="address">26hHbyPvZYjiKMLs5dXtFbv2soequPkPSbij2S2npump</div><p><button id="copy">Copy contract</button></p><a class="btn" href="https://pump.fun/coin/26hHbyPvZYjiKMLs5dXtFbv2soequPkPSbij2S2npump"><span data-i="16">View on Pump.fun ↗</span></a></div></article><article class="next" id="next"><strong>#002</strong><p data-i="17">Next chapter coming soon.</p></article></div><p id="empty" data-i="18" hidden>No coins in this category yet.</p></section></main>
+<main><section class="hero"><svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comic style global culture banner"><defs><pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" opacity=".15"/></pattern></defs><rect width="1200" height="620" fill="#ffda43"/><path d="M600 310 0 0H230ZM600 310 500 0H700ZM600 310 1000 0H1200ZM600 310 1200 450V620ZM600 310 650 620H400ZM600 310 0 620V420Z" fill="#fff4b0"/><rect width="1200" height="620" fill="url(#d)"/><g stroke="#191919" stroke-width="8"><circle cx="930" cy="300" r="220" fill="#b9ed63"/><circle cx="930" cy="300" r="165" fill="#a88aff"/><path d="M765 300h330M930 135v330M930 135q-180 165 0 330M930 135q180 165 0 330" fill="none"/><path d="M930 70 815 310h105l-35 240 165-290H945l70-190Z" fill="#ffda43"/><circle cx="1110" cy="500" r="65" fill="white"/><path d="m1110 465 34 25-13 40h-42l-13-40Z" fill="#191919"/></g><g font-family="Arial" font-weight="900" fill="#191919"><text x="55" y="150" font-size="28" data-i="21">GLOBAL CULTURE / SOLANA</text><text x="50" y="270" font-size="100" font-style="italic" data-i="22">NEWS.</text><text x="50" y="380" font-size="100" font-style="italic" data-i="23">MEMES.</text><text x="50" y="490" font-size="100" font-style="italic" data-i="24">BOOM!</text></g></svg><p data-i="6">When the world makes news, we make memes.</p><button class="btn" data-filter="All Coins"><span data-i="7">Explore coins ↗</span></button></section><div class="ticker"><span>⚡ MEMBOOK ★ $AMMI — AMMI BLUE ★ SOLANA ★ WORLDMEMEFLASH ★ MEMBOOK ★ $AMMI</span></div><strong data-i="8">EXPLORE THE WORLD</strong><div class="categories"><button data-filter="Politics">🏛️ <span data-i="2">Politics</span></button><button data-filter="Sports">🏆 <span data-i="3">Sports</span></button><button data-filter="Viral Trends">⚡ <span data-i="4">Viral Trends</span></button></div><section id="collection"><small data-i="9">THE COLLECTION · 01 LAUNCH</small><h1 id="heading">Latest launches</h1><div class="cards"><article class="coin" id="ammi"><img src="https://membook.pages.dev/ammi.jpg" alt="Ammi Blue" onerror="this.hidden=true"><div class="body">
+<span class="tag">#001 · <span data-i="11">VIRAL TRENDS</span></span>
+<div class="coin-heading"><h2>Ammi Blue</h2><span class="tag" style="background:#b9ed63" dir="ltr">$AMMI</span></div>
+<div class="coin-meta"><strong>SOLANA</strong><span aria-hidden="true">·</span><span data-i="43">Launch</span> <time id="launch-date" datetime="2026-12-18">18 Dec 2026</time></div>
+<section class="market-panel" aria-labelledby="market-heading">
+<div class="market-head"><h3 id="market-heading" data-i="27">Market overview</h3><button type="button" id="market-refresh" data-i="39">Refresh</button></div>
+<p class="market-status" id="market-status" role="status" aria-live="polite">Loading market data…</p>
+<div class="market-grid">
+<div class="market-cell"><span data-i="28">Price (USD)</span><strong id="metric-price">—</strong></div>
+<div class="market-cell"><span data-i="34">24h change</span><strong id="metric-change">—</strong></div>
+<div class="market-cell"><span data-i="29">Market cap</span><strong id="metric-cap">—</strong></div>
+<div class="market-cell"><span data-i="30">24h volume</span><strong id="metric-volume">—</strong></div>
+<div class="market-cell"><span data-i="31">Liquidity</span><strong id="metric-liquidity">—</strong></div>
+<div class="market-cell"><span data-i="32">Buys · 24h</span><strong id="metric-buys">—</strong></div>
+<div class="market-cell"><span data-i="33">Sells · 24h</span><strong id="metric-sells">—</strong></div>
+<div class="market-cell"><span>FDV</span><strong id="metric-fdv">—</strong></div>
+</div>
+<p class="market-note"><span data-i="51">Source</span>: <a id="market-source" href="https://dexscreener.com/" target="_blank" rel="noopener noreferrer">DEX Screener</a><span id="market-pair"></span></p>
+<details class="chart-details" id="chart-details"><summary data-i="40">Price chart</summary><p id="chart-status" data-i="42">Available when a trading pair is indexed.</p><div id="chart-slot"></div><a id="chart-link" data-i="41" target="_blank" rel="noopener noreferrer" hidden>Open full chart ↗</a></details>
+</section>
+<section class="coin-story"><h3 data-i="44">Meme story</h3><p data-i="45">Ammi Blue opens the MemBook collection, celebrating the humor and creativity of viral meme culture.</p></section>
+<span class="contract-title" data-i="55">Contract address</span>
+<div class="contract-row"><div class="address" id="address" title="26hHbyPvZYjiKMLs5dXtFbv2soequPkPSbij2S2npump" translate="no">26hHbyPvZYjiKMLs5dXtFbv2soequPkPSbij2S2npump</div><button id="copy" type="button">Copy contract</button></div>
+<div class="coin-actions">
+<button id="favorite" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"/></svg><span id="favorite-text" data-i="48">Favorite</span></button>
+<button id="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.8 10.5 6.5-4m-6.5 7 6.5 4"/></svg><span data-i="46">Share</span></button>
+</div><p class="share-result" id="share-result" role="status" hidden></p>
+<div class="coin-links"><a class="btn" href="https://pump.fun/coin/26hHbyPvZYjiKMLs5dXtFbv2soequPkPSbij2S2npump"><span data-i="16">View on Pump.fun ↗</span></a><a class="explorer" href="https://solscan.io/token/26hHbyPvZYjiKMLs5dXtFbv2soequPkPSbij2S2npump" target="_blank" rel="noopener noreferrer" data-i="50">Holders / explorer ↗</a></div></div></article><article class="next" id="next"><strong>#002</strong><p data-i="17">Next chapter coming soon.</p></article></div><p id="empty" data-i="18" hidden>No coins in this category yet.</p></section></main>
 <footer><div class="logo">MEM<b>ϟ</b>BOOK</div><p data-i="19">WorldMemeFlash · Solana · Entertainment and meme culture.</p><p data-i="20">Crypto assets are risky. No guaranteed returns.</p>© 2026 MemBook</footer>
 <script>
 (() => {
@@ -311,6 +382,8 @@ header>a{min-width:0}
     "Ammi Blue 이미지"
   ]
 };
+  const marketStrings = {"en":["Market overview","Price (USD)","Market cap","24h volume","Liquidity","Buys · 24h","Sells · 24h","24h change","Checked","Loading market data…","No indexed market data yet.","Market data unavailable. Try again.","Refresh","Price chart","Open full chart ↗","Available when a trading pair is indexed.","Launch","Meme story","Ammi Blue opens the MemBook collection, celebrating the humor and creativity of viral meme culture.","Share","Link copied!","Favorite","Saved","Holders / explorer ↗","Source","Pair","Refresh failed — last retrieved values shown.","Market data available","Contract address","Chart provided by DEX Screener."],"ar":["نظرة على السوق","السعر (USD)","القيمة السوقية","حجم التداول 24س","السيولة","شراء · 24س","بيع · 24س","تغير 24س","آخر فحص","جارٍ جلب بيانات السوق…","لا توجد بيانات سوق مفهرسة بعد.","تعذر جلب بيانات السوق. حاول مجددًا.","تحديث","الرسم البياني للسعر","فتح الرسم الكامل ↗","يتوفر عند فهرسة زوج التداول.","الإطلاق","قصة الميم","تفتتح Ammi Blue مجموعة MemBook، احتفاءً بروح الفكاهة والإبداع في ثقافة الميمات الرائجة.","مشاركة","تم نسخ الرابط!","المفضلة","تم الحفظ","الحاملون / المستكشف ↗","المصدر","زوج التداول","تعذر التحديث — تُعرض آخر القيم المستلمة.","بيانات السوق متاحة","عنوان العقد","الرسم من DEX Screener."],"fr":["Aperçu du marché","Prix (USD)","Capitalisation","Volume 24 h","Liquidité","Achats · 24 h","Ventes · 24 h","Variation 24 h","Vérifié à","Chargement des données…","Aucune donnée de marché indexée.","Données indisponibles. Réessayez.","Actualiser","Graphique du prix","Ouvrir le graphique ↗","Disponible lorsqu’une paire est indexée.","Lancement","Histoire du mème","Ammi Blue ouvre la collection MemBook, célébrant l’humour et la créativité de la culture des mèmes viraux.","Partager","Lien copié !","Favori","Enregistré","Détenteurs / explorateur ↗","Source","Paire","Échec de l’actualisation — dernières valeurs affichées.","Données de marché disponibles","Adresse du contrat","Graphique fourni par DEX Screener."],"es":["Resumen del mercado","Precio (USD)","Capitalización","Volumen 24 h","Liquidez","Compras · 24 h","Ventas · 24 h","Cambio 24 h","Consultado","Cargando datos del mercado…","Aún no hay datos indexados.","Datos no disponibles. Reintenta.","Actualizar","Gráfico de precios","Abrir gráfico completo ↗","Disponible cuando se indexe un par.","Lanzamiento","Historia del meme","Ammi Blue inaugura MemBook y celebra el humor y la creatividad de la cultura de memes virales.","Compartir","¡Enlace copiado!","Favorito","Guardado","Titulares / explorador ↗","Fuente","Par","Error de actualización: se muestran los últimos valores.","Datos de mercado disponibles","Dirección del contrato","Gráfico de DEX Screener."],"pt-BR":["Visão do mercado","Preço (USD)","Capitalização","Volume 24 h","Liquidez","Compras · 24 h","Vendas · 24 h","Variação 24 h","Consultado","Carregando dados…","Ainda não há dados indexados.","Dados indisponíveis. Tente novamente.","Atualizar","Gráfico de preço","Abrir gráfico completo ↗","Disponível quando um par for indexado.","Lançamento","História do meme","Ammi Blue inaugura a coleção MemBook, celebrando o humor e a criatividade da cultura dos memes virais.","Compartilhar","Link copiado!","Favorito","Salvo","Detentores / explorador ↗","Fonte","Par","Falha na atualização — últimos valores exibidos.","Dados de mercado disponíveis","Endereço do contrato","Gráfico de DEX Screener."],"hi":["बाज़ार का अवलोकन","मूल्य (USD)","मार्केट कैप","24 घंटे का वॉल्यूम","लिक्विडिटी","खरीद · 24 घंटे","बिक्री · 24 घंटे","24 घंटे का बदलाव","जाँच का समय","बाज़ार डेटा लोड हो रहा है…","अभी इंडेक्स किया गया डेटा नहीं है।","डेटा उपलब्ध नहीं है। फिर कोशिश करें।","रीफ्रेश","मूल्य चार्ट","पूरा चार्ट खोलें ↗","ट्रेडिंग जोड़ी इंडेक्स होने पर उपलब्ध।","लॉन्च","मीम की कहानी","Ammi Blue, MemBook संग्रह की शुरुआत है और वायरल मीम संस्कृति के हास्य व रचनात्मकता का जश्न है।","शेयर","लिंक कॉपी हो गया!","पसंदीदा","सेव किया गया","धारक / एक्सप्लोरर ↗","स्रोत","जोड़ी","अपडेट विफल — पिछली प्राप्त जानकारी दिखाई गई है।","बाज़ार डेटा उपलब्ध","कॉन्ट्रैक्ट पता","चार्ट DEX Screener से।"],"id":["Ringkasan pasar","Harga (USD)","Kapitalisasi pasar","Volume 24j","Likuiditas","Beli · 24j","Jual · 24j","Perubahan 24j","Diperiksa","Memuat data pasar…","Belum ada data pasar terindeks.","Data tidak tersedia. Coba lagi.","Muat ulang","Grafik harga","Buka grafik penuh ↗","Tersedia saat pasangan perdagangan terindeks.","Peluncuran","Kisah meme","Ammi Blue membuka koleksi MemBook, merayakan humor dan kreativitas budaya meme viral.","Bagikan","Tautan disalin!","Favorit","Disimpan","Pemegang / explorer ↗","Sumber","Pasangan","Pembaruan gagal — menampilkan nilai terakhir.","Data pasar tersedia","Alamat kontrak","Grafik dari DEX Screener."],"vi":["Tổng quan thị trường","Giá (USD)","Vốn hóa","Khối lượng 24h","Thanh khoản","Mua · 24h","Bán · 24h","Thay đổi 24h","Đã kiểm tra","Đang tải dữ liệu…","Chưa có dữ liệu được lập chỉ mục.","Không có dữ liệu. Hãy thử lại.","Làm mới","Biểu đồ giá","Mở biểu đồ đầy đủ ↗","Khả dụng khi cặp giao dịch được lập chỉ mục.","Ra mắt","Câu chuyện meme","Ammi Blue mở đầu bộ sưu tập MemBook, tôn vinh sự hài hước và sáng tạo của văn hóa meme lan truyền.","Chia sẻ","Đã sao chép liên kết!","Yêu thích","Đã lưu","Người nắm giữ / explorer ↗","Nguồn","Cặp","Làm mới thất bại — hiển thị dữ liệu gần nhất.","Có dữ liệu thị trường","Địa chỉ hợp đồng","Biểu đồ từ DEX Screener."],"tr":["Piyasa özeti","Fiyat (USD)","Piyasa değeri","24 sa hacim","Likidite","Alım · 24 sa","Satım · 24 sa","24 sa değişim","Kontrol zamanı","Piyasa verisi yükleniyor…","Henüz endekslenmiş veri yok.","Veri kullanılamıyor. Tekrar deneyin.","Yenile","Fiyat grafiği","Tam grafiği aç ↗","İşlem çifti endekslendiğinde kullanılabilir.","Lansman","Meme hikâyesi","Ammi Blue, viral meme kültürünün mizahını ve yaratıcılığını kutlayan MemBook koleksiyonunu başlatır.","Paylaş","Bağlantı kopyalandı!","Favori","Kaydedildi","Sahipler / explorer ↗","Kaynak","İşlem çifti","Yenileme başarısız — son değerler gösteriliyor.","Piyasa verisi mevcut","Sözleşme adresi","Grafik DEX Screener’dan."],"ko":["시장 개요","가격 (USD)","시가총액","24시간 거래량","유동성","매수 · 24시간","매도 · 24시간","24시간 변동","확인 시간","시장 데이터 로딩 중…","아직 색인된 시장 데이터가 없습니다.","데이터를 불러올 수 없습니다. 다시 시도하세요.","새로고침","가격 차트","전체 차트 열기 ↗","거래 쌍이 색인되면 표시됩니다.","출시","밈 이야기","Ammi Blue는 바이럴 밈 문화의 유머와 창의성을 기념하는 MemBook 컬렉션의 첫 작품입니다.","공유","링크가 복사되었습니다!","즐겨찾기","저장됨","보유자 / 탐색기 ↗","출처","거래 쌍","새로고침 실패 — 마지막 값을 표시합니다.","시장 데이터 사용 가능","컨트랙트 주소","DEX Screener 제공 차트."]};
+  Object.entries(marketStrings).forEach(([code, labels]) => strings[code].push(...labels));
   const key = 'membook-language';
   const filters = {Home:1, Politics:2, Sports:3, 'Viral Trends':4, 'All Coins':5};
   const select = document.getElementById('language');
@@ -322,6 +395,131 @@ header>a{min-width:0}
   const address = document.getElementById('address');
   const ammi = document.getElementById('ammi');
   let selected = 'Home', lang = 'en', t = strings.en;
+
+  const mint = address.textContent.trim();
+  const byId = id => document.getElementById(id);
+  const marketStatus = byId('market-status');
+  const refresh = byId('market-refresh');
+  const chartDetails = byId('chart-details');
+  const chartSlot = byId('chart-slot');
+  const chartLink = byId('chart-link');
+  const favorite = byId('favorite');
+  const shareResult = byId('share-result');
+  const favoriteKey = 'membook-favorite-' + mint;
+  const marketEndpoint = 'https://api.dexscreener.com/token-pairs/v1/solana/' + encodeURIComponent(mint);
+  const shareUrl = 'https://allwdbook.com/#ammi';
+  let pair = null, marketState = 'loading', checkedAt = null, inFlight = false, lastAttempt = 0, chartPair = '';
+  let savedFavorite = false;
+  let shareMode = '';
+  try { savedFavorite = localStorage.getItem(favoriteKey) === '1'; } catch {}
+  function number(value) {
+    if (value === null || value === undefined || value === '' || typeof value === 'boolean') return null;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+  }
+  function money(value, isPrice = false) {
+    const n = number(value);
+    if (n === null || n < 0) return '—';
+    const opts = isPrice && n > 0 && n < 0.01
+      ? {style:'currency',currency:'USD',maximumSignificantDigits:5}
+      : {style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:2, ...(n >= 100000 && !isPrice ? {notation:'compact',maximumFractionDigits:2,minimumFractionDigits:0} : {})};
+    return new Intl.NumberFormat(lang, opts).format(n);
+  }
+  function count(value) {
+    const n = number(value);
+    return n === null || n < 0 ? '—' : new Intl.NumberFormat(lang,{maximumFractionDigits:0}).format(n);
+  }
+  function choosePair(pairs) {
+    if (!Array.isArray(pairs)) throw new Error('Unexpected market response');
+    return pairs.filter(p => p && p.chainId === 'solana' && p.baseToken?.address === mint && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p.pairAddress || ''))
+      .sort((a,b) => (number(b.liquidity?.usd)??0)-(number(a.liquidity?.usd)??0) || (number(b.volume?.h24)??0)-(number(a.volume?.h24)??0))[0] || null;
+  }
+  function pairUrl() { return pair ? 'https://dexscreener.com/solana/' + encodeURIComponent(pair.pairAddress) : ''; }
+  function syncChart() {
+    const url = pairUrl();
+    if (!url || chartPair && chartPair !== pair.pairAddress) { chartSlot.replaceChildren(); chartPair = ''; }
+    chartLink.hidden = !url;
+    if (url) chartLink.href = url; else chartLink.removeAttribute('href');
+    byId('chart-status').textContent = url ? t[56] : t[42];
+    if (!url || !chartDetails.open || chartPair === pair.pairAddress) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'DEX Screener — AMMI / USD';
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = url + '?embed=1&theme=light&chartTheme=light&info=0&trades=0&chartLeftToolbar=0&chartDefaultOnMobile=1&chartType=usd';
+    chartSlot.replaceChildren(frame);
+    chartPair = pair.pairAddress;
+  }
+  function renderMarket() {
+    const change = number(pair?.priceChange?.h24);
+    const valueMap = {price:money(pair?.priceUsd,true),cap:money(pair?.marketCap),fdv:money(pair?.fdv),volume:money(pair?.volume?.h24),liquidity:money(pair?.liquidity?.usd),buys:count(pair?.txns?.h24?.buys),sells:count(pair?.txns?.h24?.sells),
+      change:change === null ? '—' : new Intl.NumberFormat(lang,{style:'percent',signDisplay:'exceptZero',maximumFractionDigits:2}).format(change/100)};
+    Object.entries(valueMap).forEach(([key,value])=>{byId('metric-'+key).textContent=value;});
+    byId('metric-change').dataset.sign = change === null ? '' : change > 0 ? 'positive' : change < 0 ? 'negative' : '';
+    const label = {loading:36,empty:37,error:38,stale:53,ready:54}[marketState];
+    marketStatus.textContent = t[label] + (checkedAt ? ' · ' + t[35] + ' ' + new Intl.DateTimeFormat(lang,{hour:'2-digit',minute:'2-digit'}).format(checkedAt) : '');
+    byId('market-source').href = pairUrl() || 'https://dexscreener.com/';
+    const base = pair?.baseToken?.symbol;
+    const quote = pair?.quoteToken?.symbol;
+    byId('market-pair').textContent = base && quote ? ' · ' + t[52] + ': ' + base + '/' + quote : '';
+    byId('launch-date').textContent = new Intl.DateTimeFormat(lang,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date('2026-12-18T00:00:00Z'));
+    favorite.setAttribute('aria-pressed',String(savedFavorite));
+    byId('favorite-text').textContent = t[savedFavorite ? 49 : 48];
+    if(shareMode) shareResult.textContent = shareMode === 'copied' ? t[47] : shareUrl;
+    syncChart();
+  }
+  async function updateMarket(force = false) {
+    if(inFlight || (!force && (document.hidden || ammi.hidden || Date.now()-lastAttempt < 60000))) return;
+    inFlight = true;
+    lastAttempt = Date.now();
+    refresh.disabled = true;
+    if (!pair) marketState = 'loading';
+    renderMarket();
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),10000);
+    try {
+      const result = await fetch(marketEndpoint,{signal:controller.signal,credentials:'omit',headers:{Accept:'application/json'}});
+      if(!result.ok) throw new Error('Market HTTP '+result.status);
+      pair = choosePair(await result.json());
+      checkedAt = new Date();
+      marketState = pair ? 'ready' : 'empty';
+    } catch {
+      marketState = pair ? 'stale' : 'error';
+    } finally {
+      clearTimeout(timeout);
+      inFlight = false;
+      refresh.disabled = false;
+      renderMarket();
+    }
+  }
+  favorite.addEventListener('click',()=>{
+    savedFavorite = !savedFavorite;
+    try {localStorage.setItem(favoriteKey,savedFavorite ? '1' : '0');} catch {}
+    renderMarket();
+  });
+  byId('share').addEventListener('click',async()=>{
+    try {
+      if (navigator.share) {
+        await navigator.share({title:'Ammi Blue | MEMBOOK',url:shareUrl});
+        return;
+      }
+      await navigator.clipboard.writeText(shareUrl);
+      shareMode='copied';
+    } catch(e) {
+      if(e?.name === 'AbortError') return;
+      try { await navigator.clipboard.writeText(shareUrl); shareMode='copied'; }
+      catch { shareMode='link'; }
+    }
+    shareResult.hidden=false;
+    renderMarket();
+  });
+  refresh.addEventListener('click',()=>updateMarket(true));
+  chartDetails.addEventListener('toggle',()=>{
+    if (chartDetails.open) syncChart();
+    else { chartSlot.replaceChildren(); chartPair=''; }
+  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateMarket();});
+
   function show(filter, scroll) {
     selected = filter;
     nav.forEach(el => {
@@ -334,6 +532,7 @@ header>a{min-width:0}
     ammi.hidden = empty;
     document.getElementById('next').hidden = empty || filter === 'Viral Trends';
     document.getElementById('empty').hidden = !empty;
+    if(!empty && scroll) updateMarket();
     if (scroll) {
       const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
       if (filter === 'Home') window.scrollTo({top:0,behavior});
@@ -363,6 +562,7 @@ header>a{min-width:0}
     ammi.querySelector('img').alt = t[26];
     copy.textContent = t[13];
     show(selected,false);
+    renderMarket();
   }
   document.querySelectorAll('[data-filter]').forEach(el => el.addEventListener('click',()=>show(el.dataset.filter,true)));
   select.addEventListener('change', () => {
@@ -372,6 +572,7 @@ header>a{min-width:0}
   copy.addEventListener('click',async()=>{
     try { await navigator.clipboard.writeText(address.textContent); copy.textContent = t[14]; }
     catch {
+      address.classList.add('expanded');
       const range = document.createRange();
       range.selectNodeContents(address);
       const selection = window.getSelection();
@@ -382,6 +583,8 @@ header>a{min-width:0}
   let saved;
   try { saved = localStorage.getItem(key); } catch {}
   setLocale(saved || 'en');
+  updateMarket(true);
+  setInterval(()=>updateMarket(),60000);
 })();
 </script>
 </html>
