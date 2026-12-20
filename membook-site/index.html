@@ -449,6 +449,7 @@ $AMMI is a tribute to his humor, resilience and human dignity.</p><p class="stor
   const shareResult = byId('share-result');
   const favoriteKey = 'membook-favorite-' + mint;
   const marketEndpoint = 'https://api.dexscreener.com/token-pairs/v1/solana/' + encodeURIComponent(mint);
+  const fallbackEndpoint = 'https://api.geckoterminal.com/api/v2/networks/solana/tokens/' + encodeURIComponent(mint) + '/pools';
   const shareUrl = 'https://allwdbook.com/#ammi';
   let pair = null, marketState = 'loading', checkedAt = null, inFlight = false, lastAttempt = 0, chartPair = '';
   let savedFavorite = false;
@@ -476,21 +477,33 @@ $AMMI is a tribute to his humor, resilience and human dignity.</p><p class="stor
     return pairs.filter(p => p && p.chainId === 'solana' && p.baseToken?.address === mint && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p.pairAddress || ''))
       .sort((a,b) => (number(b.liquidity?.usd)??0)-(number(a.liquidity?.usd)??0) || (number(b.volume?.h24)??0)-(number(a.volume?.h24)??0))[0] || null;
   }
-  function pairUrl() { return pair ? 'https://dexscreener.com/solana/' + encodeURIComponent(pair.pairAddress) : ''; }
+  function chooseGeckoPool(response) {
+    if (!Array.isArray(response?.data)) throw new Error('Unexpected GeckoTerminal response');
+    const pools = response.data.filter(p => p?.relationships?.base_token?.data?.id === 'solana_' + mint && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p?.attributes?.address || ''));
+    pools.sort((a,b)=>(number(b.attributes.reserve_in_usd)??0)-(number(a.attributes.reserve_in_usd)??0) || (number(b.attributes.volume_usd?.h24)??0)-(number(a.attributes.volume_usd?.h24)??0));
+    const a = pools[0]?.attributes;
+    if (!a) return null;
+    const [base,quote] = String(a.name || '').split('/').map(x=>x.trim());
+    return { provider:'gecko', pairAddress:a.address, baseToken:{address:mint,symbol:base||'AMMI'}, quoteToken:{symbol:quote||''},
+      priceUsd:a.base_token_price_usd, marketCap:a.market_cap_usd, fdv:a.fdv_usd, volume:{h24:a.volume_usd?.h24}, liquidity:{usd:a.reserve_in_usd},
+      priceChange:{h24:a.price_change_percentage?.h24}, txns:{h24:a.transactions?.h24} };
+  }
+  function sourceName() { return pair?.provider === 'gecko' ? 'GeckoTerminal' : 'DEX Screener'; }
+  function pairUrl() { return pair ? (pair.provider === 'gecko' ? 'https://www.geckoterminal.com/solana/pools/' : 'https://dexscreener.com/solana/') + encodeURIComponent(pair.pairAddress) : ''; }
   function syncChart() {
     const url = pairUrl();
-    if (!url || chartPair && chartPair !== pair.pairAddress) { chartSlot.replaceChildren(); chartPair = ''; }
+    if (!url || chartPair && chartPair !== url) { chartSlot.replaceChildren(); chartPair = ''; }
     chartLink.hidden = !url;
     if (url) chartLink.href = url; else chartLink.removeAttribute('href');
-    byId('chart-status').textContent = url ? t[56] : t[42];
-    if (!url || !chartDetails.open || chartPair === pair.pairAddress) return;
+    byId('chart-status').textContent = url ? t[56].replace('DEX Screener',sourceName()) : t[42];
+    if (!url || !chartDetails.open || chartPair === url) return;
     const frame = document.createElement('iframe');
-    frame.title = 'DEX Screener — AMMI / USD';
+    frame.title = sourceName() + ' — AMMI / USD';
     frame.loading = 'lazy';
     frame.referrerPolicy = 'no-referrer';
-    frame.src = url + '?embed=1&theme=light&chartTheme=light&info=0&trades=0&chartLeftToolbar=0&chartDefaultOnMobile=1&chartType=usd';
+    frame.src = url + (pair.provider === 'gecko' ? '?embed=1&info=0&swaps=0&light_chart=1' : '?embed=1&theme=light&chartTheme=light&info=0&trades=0&chartLeftToolbar=0&chartDefaultOnMobile=1&chartType=usd');
     chartSlot.replaceChildren(frame);
-    chartPair = pair.pairAddress;
+    chartPair = url;
   }
   function renderMarket() {
     const change = number(pair?.priceChange?.h24);
@@ -501,6 +514,7 @@ $AMMI is a tribute to his humor, resilience and human dignity.</p><p class="stor
     const label = {loading:36,empty:37,error:38,stale:53,ready:54}[marketState];
     marketStatus.textContent = t[label] + (checkedAt ? ' · ' + t[35] + ' ' + new Intl.DateTimeFormat(lang,{hour:'2-digit',minute:'2-digit'}).format(checkedAt) : '');
     byId('market-source').href = pairUrl() || 'https://dexscreener.com/';
+    byId('market-source').textContent = sourceName();
     const base = pair?.baseToken?.symbol;
     const quote = pair?.quoteToken?.symbol;
     byId('market-pair').textContent = base && quote ? ' · ' + t[52] + ': ' + base + '/' + quote : '';
@@ -510,6 +524,15 @@ $AMMI is a tribute to his humor, resilience and human dignity.</p><p class="stor
     if(shareMode) shareResult.textContent = shareMode === 'copied' ? t[47] : shareUrl;
     syncChart();
   }
+  async function getMarketJson(endpoint) {
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),10000);
+    try {
+      const result=await fetch(endpoint,{signal:controller.signal,credentials:'omit',headers:{Accept:'application/json'}});
+      if (!result.ok) throw new Error('Market HTTP '+result.status);
+      return await result.json();
+    } finally { clearTimeout(timeout); }
+  }
   async function updateMarket(force = false) {
     if(inFlight || (!force && (document.hidden || ammi.hidden || Date.now()-lastAttempt < 60000))) return;
     inFlight = true;
@@ -517,18 +540,17 @@ $AMMI is a tribute to his humor, resilience and human dignity.</p><p class="stor
     refresh.disabled = true;
     if (!pair) marketState = 'loading';
     renderMarket();
-    const controller = new AbortController();
-    const timeout = setTimeout(()=>controller.abort(),10000);
     try {
-      const result = await fetch(marketEndpoint,{signal:controller.signal,credentials:'omit',headers:{Accept:'application/json'}});
-      if(!result.ok) throw new Error('Market HTTP '+result.status);
-      pair = choosePair(await result.json());
-      checkedAt = new Date();
-      marketState = pair ? 'ready' : 'empty';
-    } catch {
-      marketState = pair ? 'stale' : 'error';
+      let next = null, dexAvailable = false, geckoAvailable = false;
+      try { next = choosePair(await getMarketJson(marketEndpoint)); dexAvailable = true; } catch {}
+      if (!next) {
+        try { next = chooseGeckoPool(await getMarketJson(fallbackEndpoint)); geckoAvailable = true; } catch {}
+      }
+      if (next) { pair = next; checkedAt = new Date(); marketState = 'ready'; }
+      else if (pair) { marketState = 'stale'; }
+      else if (dexAvailable && geckoAvailable) { checkedAt = new Date(); marketState = 'empty'; }
+      else { marketState = 'error'; }
     } finally {
-      clearTimeout(timeout);
       inFlight = false;
       refresh.disabled = false;
       renderMarket();
