@@ -14,12 +14,12 @@
 <div class="facts"><p><b>المحفظة المطلوبة:</b> <span class="ltr">EBqGJr…Mqvg</span></p><p><b>الحد الأقصى للتكلفة:</b> <span class="ltr">0.0002 SOL</span></p><p class="note">رسوم الشبكة فقط وأي فرق إيجار الحساب، دون رسوم خدمة. الملف المصحح على MemBook؛ الصورة نفسها تبقى محفوظة في Arweave. استمرار الوصول للملف يعتمد على بقاء الموقع.</p></div>
 <details><summary>تفاصيل المعاملة وعناوينها</summary><dl><dt>عنوان NFT</dt><dd><code>EcLiC89xnQWxeK2EccCqVgEqK2eYnJig8z5mafv5nJns</code></dd><dt>المالك (لن يتغير)</dt><dd><code>EGpMVhBMc9vUU72Y191doFRRHo5bocQqLQKYWMfqMRqG</code></dd><dt>صلاحية التحديث</dt><dd><code>EBqGJrNNxiUiW8pkEdHVMGYGrZkwfg6utdUWUuuwMqvg</code></dd><dt>رابط البيانات الجديد</dt><dd><a href="https://mem.allwdbook.com/nft/metadata/v2/001.json" dir="ltr">عرض JSON المصحح</a></dd></dl></details>
 <button id="prepare">1 · فحص وتجهيز (مجانًا)</button>
-<div id="costbox" hidden><h2>نتيجة المحاكاة</h2><div class="row"><span>رسوم الشبكة المقدّرة</span><b id="fee" class="ltr">—</b></div><div class="row"><span>التكلفة المقدّرة القصوى</span><b id="total" class="ltr">—</b></div><p class="note">لن تُرسل معاملة تتجاوز 0.0002 SOL. تُجدد صلاحية المعاملة تلقائيًا عند التوقيع.</p></div>
+<div id="costbox" hidden><h2>نتيجة المحاكاة</h2><div class="row"><span>رسوم الشبكة المقدّرة</span><b id="fee" class="ltr">—</b></div><div class="row"><span>التكلفة المقدّرة القصوى</span><b id="total" class="ltr">—</b></div><p class="note">تُجدد المعاملة تلقائيًا عند التوقيع، مع الاحتفاظ بتعليمات حماية Phantom. الحد الأقصى 0.0002 SOL.</p></div>
 <button id="connect" disabled>2 · ربط Phantom</button>
 <button id="sign" disabled>3 · توقيع الإصلاح في Phantom</button>
 <p id="status" role="status" aria-live="polite">ابدأ بالفحص المجاني. لا يوجد دفع أو توقيع في هذه الخطوة.</p>
 <button id="check" class="secondary">تحقق من الحالة</button>
-<a class="btn secondary" href="https://phantom.com/ul/browse/https%3A%2F%2Fmem.allwdbook.com%2Fnft%2Frepair-001%2F?ref=https%3A%2F%2Fmem.allwdbook.com%2F" target="_self">فتح في تطبيق Phantom</a>
+<a class="btn secondary" href="https://phantom.com/ul/browse/https%3A%2F%2Fmem.allwdbook.com%2Fnft%2Frepair-001%2F%3Fv%3D3?ref=https%3A%2F%2Fmem.allwdbook.com%2F" target="_self">فتح في تطبيق Phantom</a>
 <div id="receipt" hidden><h2>سجل المعاملة</h2><code id="signature"></code><a id="txlink" href="#" target="_blank" rel="noopener noreferrer">عرض المعاملة على Solana Explorer</a></div>
 </section>
 <p class="foot">لا تكرر التوقيع إن ظهر سجل معاملة. إصلاح البيانات لا يضمن ظهورها الفوري أو إدراج القطعة للبيع على أي سوق.</p>
@@ -142,14 +142,19 @@ function validateMessage(t,blockhash){
     if(pub(key.pubkey)!==pub(want.pubkey)||key.isSigner!==want.isSigner||key.isWritable!==writable)fail("حسابات التحديث تغيّرت");
    }
   }else if(programId===pub(Fn.programId)){
-   const tag=d[0];if(n||i.keys.length||tags.has(tag)||![2,3,4].includes(tag)||(tag===3?d.length!==9:d.length!==5))fail("إعداد رسوم غير متوقع");
+   const tag=d[0];if(i.keys.length||tags.has(tag)||![2,3,4].includes(tag)||(tag===3?d.length!==9:d.length!==5))fail("إعداد رسوم غير متوقع");
    tags.add(tag);
    if(tag===2&&(d.readUInt32LE(1)<6000||d.readUInt32LE(1)>400000))fail("حد الحوسبة غير متوقع");
    if(tag===3&&d.readBigUInt64LE(1)>500000n)fail("رسوم أولوية أعلى من الحد");
    if(tag===4&&(d.readUInt32LE(1)<1||d.readUInt32LE(1)>67108864))fail("حد بيانات غير متوقع");
   }else if(programId===LIGHTHOUSE){
-   // Phantom may append security assertions; never allow memory writes (0,1).
-   if(!n||d.length<2||d[0]<2||d[0]>17||++guards>16||i.keys.some(k=>(k.isWritable||k.isSigner)&&![OWNER,ASSET].includes(pub(k.pubkey))))fail("أمر حماية غير متوقع");
+   // Wallets may insert Lighthouse assertions before OR after the update.
+   // Keep the wallet's original signature and ALL assertions; never remove them.
+   // Official Lighthouse enum 2..17 is assertion-only. MemoryWrite/Close 0,1 are deliberately rejected.
+   ++guards;
+   if(d.length<2||d[0]<2||d[0]>17)fail("نوع حماية Lighthouse غير مدعوم (رمز "+(d.length?d[0]:"فارغ")+")؛ لم تُرسل المعاملة");
+   if(guards>16)fail("عدد أوامر حماية Lighthouse أكبر من الحد؛ لم تُرسل المعاملة");
+   if(i.keys.some(k=>(k.isWritable||k.isSigner)&&![OWNER,ASSET].includes(pub(k.pubkey))))fail("حساب حماية Lighthouse قابل للتغيير خارج الأصل والمحفظة؛ لم تُرسل المعاملة");
   }else fail("تمت إضافة برنامج غير مصرح به؛ لن ترسل المعاملة");
  }
  if(n!==1||m.instructions.length>20||t.message.staticAccountKeys.some((k,j)=>t.message.isAccountWritable(j)&&![OWNER,ASSET].includes(pub(k))))fail("المعاملة تتضمن تغييرات غير مصرح بها");
