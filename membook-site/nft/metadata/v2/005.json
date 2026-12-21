@@ -1,0 +1,37 @@
+{
+  "name": "MemBook Genesis #005",
+  "description": "Midnight Volt — digital artwork 005 of five in MemBook Genesis, the first MemBook collection. Inspired by the globe, lightning emblem, and comic-book style of MemBook. A collectible, not a promise of returns.",
+  "image": "https://arweave.net/M3JwOzt8HphIgSiLg2Mz4HixWGIYdoqZq4tnaBtO-mk",
+  "external_url": "https://mem.allwdbook.com",
+  "attributes": [
+    {
+      "trait_type": "Collection Edition",
+      "value": "Genesis 001"
+    },
+    {
+      "trait_type": "Serial",
+      "value": "005"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Midnight Volt"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Midnight"
+    },
+    {
+      "trait_type": "Collection Supply",
+      "value": "5"
+    }
+  ],
+  "properties": {
+    "files": [
+      {
+        "uri": "https://arweave.net/M3JwOzt8HphIgSiLg2Mz4HixWGIYdoqZq4tnaBtO-mk",
+        "type": "image/png"
+      }
+    ],
+    "category": "image"
+  }
+}

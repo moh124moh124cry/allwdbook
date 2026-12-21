@@ -1,0 +1,37 @@
+{
+  "name": "MemBook Genesis #002",
+  "description": "Electric Violet — digital artwork 002 of five in MemBook Genesis, the first MemBook collection. Inspired by the globe, lightning emblem, and comic-book style of MemBook. A collectible, not a promise of returns.",
+  "image": "https://arweave.net/7JKNi10FUdlKegzFFoQzIYZ8UIc_J0zHl713I22PW4U",
+  "external_url": "https://mem.allwdbook.com",
+  "attributes": [
+    {
+      "trait_type": "Collection Edition",
+      "value": "Genesis 001"
+    },
+    {
+      "trait_type": "Serial",
+      "value": "002"
+    },
+    {
+      "trait_type": "Variant",
+      "value": "Electric Violet"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Violet"
+    },
+    {
+      "trait_type": "Collection Supply",
+      "value": "5"
+    }
+  ],
+  "properties": {
+    "files": [
+      {
+        "uri": "https://arweave.net/7JKNi10FUdlKegzFFoQzIYZ8UIc_J0zHl713I22PW4U",
+        "type": "image/png"
+      }
+    ],
+    "category": "image"
+  }
+}
