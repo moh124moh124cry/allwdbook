@@ -14,7 +14,7 @@
 <div class="facts"><p><b>المحفظة المطلوبة:</b> <span class="ltr">EBqGJr…Mqvg</span></p><p><b>الحد الأقصى للتكلفة:</b> <span class="ltr">0.0002 SOL</span></p><p class="note">رسوم الشبكة فقط وأي فرق إيجار الحساب، دون رسوم خدمة. الملف المصحح على MemBook؛ الصورة نفسها تبقى محفوظة في Arweave. استمرار الوصول للملف يعتمد على بقاء الموقع.</p></div>
 <details><summary>تفاصيل المعاملة وعناوينها</summary><dl><dt>عنوان NFT</dt><dd><code>EcLiC89xnQWxeK2EccCqVgEqK2eYnJig8z5mafv5nJns</code></dd><dt>المالك (لن يتغير)</dt><dd><code>EGpMVhBMc9vUU72Y191doFRRHo5bocQqLQKYWMfqMRqG</code></dd><dt>صلاحية التحديث</dt><dd><code>EBqGJrNNxiUiW8pkEdHVMGYGrZkwfg6utdUWUuuwMqvg</code></dd><dt>رابط البيانات الجديد</dt><dd><a href="https://mem.allwdbook.com/nft/metadata/v2/001.json" dir="ltr">عرض JSON المصحح</a></dd></dl></details>
 <button id="prepare">1 · فحص وتجهيز (مجانًا)</button>
-<div id="costbox" hidden><h2>نتيجة المحاكاة</h2><div class="row"><span>رسوم الشبكة المقدّرة</span><b id="fee" class="ltr">—</b></div><div class="row"><span>التكلفة المقدّرة القصوى</span><b id="total" class="ltr">—</b></div><p class="note">لن تُرسل معاملة تتجاوز 0.0002 SOL.</p></div>
+<div id="costbox" hidden><h2>نتيجة المحاكاة</h2><div class="row"><span>رسوم الشبكة المقدّرة</span><b id="fee" class="ltr">—</b></div><div class="row"><span>التكلفة المقدّرة القصوى</span><b id="total" class="ltr">—</b></div><p class="note">لن تُرسل معاملة تتجاوز 0.0002 SOL. تُجدد صلاحية المعاملة تلقائيًا عند التوقيع.</p></div>
 <button id="connect" disabled>2 · ربط Phantom</button>
 <button id="sign" disabled>3 · توقيع الإصلاح في Phantom</button>
 <p id="status" role="status" aria-live="polite">ابدأ بالفحص المجاني. لا يوجد دفع أو توقيع في هذه الخطوة.</p>
@@ -165,18 +165,24 @@ async function simulate(t,before,signed){
  if(!Number.isSafeInteger(bound)||bound<0||bound>MAX||before.payer.lamports<bound)fail("التكلفة أعلى من الحد المسموح أو الرصيد غير كافٍ");
  return {fee:f,bound};
 }
-async function prepare(){
- quote=null;el("costbox").hidden=true;
- if(pending())fail("توجد معاملة سابقة؛ استخدم تحقق من الحالة");
- await network();await verifyMetadata();const before=await state();
- if(before.info.uri===TO){done(null);return}
+async function freshQuote(before){
  const block=await rpc.getLatestBlockhash("confirmed");
  const tx=new Gi(new So({payerKey:P,recentBlockhash:block.blockhash,instructions:[Fn.setComputeUnitLimit({units:200000}),expectedIx()]}).compileToV0Message());
  validateMessage(tx,block.blockhash);
  const costs=await simulate(tx,before,false);
- quote={block,tx,costs};
- el("fee").textContent=sol(costs.fee)+" SOL";el("total").textContent=sol(costs.bound)+" SOL";el("costbox").hidden=false;
- status("نجحت المحاكاة المجانية: الرابط فقط سيتغير، والمالك والمجموعة كما هما. اربط Phantom ثم راجع التوقيع.","ok");
+ return {block,tx,costs};
+}
+function showQuote(q){
+ el("fee").textContent=sol(q.costs.fee)+" SOL";el("total").textContent=sol(q.costs.bound)+" SOL";el("costbox").hidden=false;
+}
+async function prepare(){
+ quote=null;el("costbox").hidden=true;
+ if(pending())fail("توجد معاملة سابقة؛ استخدم تحقق من الحالة");
+ status("جارٍ الفحص المجاني على Solana...");
+ await network();await verifyMetadata();const before=await state();
+ if(before.info.uri===TO){done(null);return}
+ quote=await freshQuote(before);showQuote(quote);
+ status("نجحت المحاكاة: الرابط فقط سيتغير. ستُجدد المعاملة تلقائيًا لحظة التوقيع.","ok");
 }
 async function check(){
  await network();const p=pending();if(p)showReceipt(p);
@@ -194,16 +200,25 @@ async function check(){
 }
 async function sign(){
  if(!quote||pending())fail("أعد الفحص أولًا");
- payerMatches();await network();await verifyMetadata();const before=await state();
+ payerMatches();status("جارٍ تجديد المعاملة تلقائيًا، دون رسوم أو توقيع...");
+ await network();await verifyMetadata();const before=await state();
  if(before.info.uri===TO){done(null);return}
- if(await rpc.getBlockHeight("confirmed")>quote.block.lastValidBlockHeight-10){quote=null;fail("انتهت صلاحية المحاكاة. اضغط فحص وتجهيز من جديد")}
- const active=quote;validateMessage(active.tx,active.block.blockhash);
- status("راجع معاملة تغيير رابط البيانات في Phantom. لا توافق على أي تحويل أو تغيير ملكية.");
+ const previousCost=quote.costs.bound;
+ // A Solana recent blockhash is short-lived. Never reuse the preview blockhash:
+ // fetch and simulate a new transaction at the exact time the user requests signing.
+ let active=await freshQuote(before);
+ if(await rpc.getBlockHeight("confirmed")>active.block.lastValidBlockHeight-10)active=await freshQuote(before);
+ quote=active;showQuote(active);
+ if(active.costs.bound>previousCost){status("تغيرت التكلفة المقدّرة. راجعها واضغط توقيع الإصلاح مرة أخرى إذا وافقت.","warn");return}
+ if(await rpc.getBlockHeight("confirmed")>active.block.lastValidBlockHeight-10)fail("تعذر الحصول على معاملة حديثة. اضغط توقيع الإصلاح مجددًا؛ لا حاجة لإعادة الفحص");
+ if(pending())fail("توجد معاملة سابقة؛ استخدم تحقق من الحالة");
+ payerMatches();validateMessage(active.tx,active.block.blockhash);
+ status("المعاملة جديدة. راجع التوقيع في Phantom الآن. لا توافق على أي تحويل أو تغيير ملكية.");
  const signed=await wallet.signTransaction(active.tx);
  payerMatches();
  if(!signed?.signatures?.[0]?.some(x=>x!==0))fail("لم يصل توقيع صحيح؛ لم ترسل المعاملة");
  validateMessage(signed,active.block.blockhash);
- if(!(await rpc.isBlockhashValid(active.block.blockhash,"confirmed")).value)fail("انتهت صلاحية التوقيع؛ لم ترسل المعاملة");
+ if(!(await rpc.isBlockhashValid(active.block.blockhash,"confirmed")).value)fail("انتهت صلاحية التوقيع؛ لم تُرسل المعاملة. اضغط توقيع الإصلاح مرة أخرى فقط");
  const current=await state();
  if(current.info.uri===TO){done(null);return}
  const costs=await simulate(signed,current,true);
@@ -218,7 +233,7 @@ async function sign(){
 }
 async function run(fn){if(busy)return;busy=true;try{controls();await fn()}catch(e){let msg=e?.message||String(e);try{if(pending())msg+=" | يوجد سجل معاملة؛ تحقق من الحالة ولا تكرر التوقيع."}catch{}status(msg,"warn")}finally{busy=false;try{controls()}catch(e){el("connect").disabled=true;el("prepare").disabled=true;el("sign").disabled=true;status(e.message,"warn")}}}
 el("prepare").onclick=()=>run(prepare);
-el("connect").onclick=()=>run(async()=>{wallet=provider();await wallet.connect();payerMatches();status("تم ربط WorldMemeFlash. راجع التكلفة ثم اضغط توقيع الإصلاح.","ok")});
+el("connect").onclick=()=>run(async()=>{wallet=provider();await wallet.connect();payerMatches();status("تم ربط WorldMemeFlash. اضغط توقيع الإصلاح؛ ستُجدد المعاملة تلقائيًا قبل فتح Phantom.","ok")});
 el("sign").onclick=()=>run(sign);
 el("check").onclick=()=>run(check);
 try{controls();const p=pending();if(p){showReceipt(p);status("توجد معاملة سابقة؛ تحقق من الحالة أولًا.","warn")}}catch(e){status(e.message,"warn");el("prepare").disabled=true;el("connect").disabled=true;el("sign").disabled=true}
