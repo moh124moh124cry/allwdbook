@@ -1,5 +1,5 @@
 // Network-first navigation keeps news and market information fresh.
-const CACHE = 'membook-shell-v1';
+const CACHE = 'membook-shell-v3';
 const HOME = '/';
 
 self.addEventListener('install', event => {

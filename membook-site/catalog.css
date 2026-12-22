@@ -30,3 +30,45 @@ header.site-header>.membook-socials>a span{min-width:0}
 .catalog-subtitle{margin-top:22px}
 .catalog-generated .address{white-space:normal;overflow-wrap:anywhere}
 #catalog-extra-nft{margin:26px auto;max-width:100%}
+
+
+/* One release template for all existing and future meme coins. */
+#collection .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+#collection .unified-coin{min-width:0;scroll-margin-top:14px;animation:none;transition:none}
+#collection .unified-coin:hover{transform:none}
+.unified-coin>.catalog-art{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:2px solid #191919}
+.unified-coin>.body{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:16px}
+.unified-coin .coin-category{align-self:flex-start;max-width:100%;overflow-wrap:anywhere;border:1px solid #191919}
+.unified-coin .coin-heading{margin:0;align-items:flex-start;gap:8px}
+.unified-coin .coin-heading h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.5px;line-height:1.1}
+.unified-coin .coin-symbol{flex:none;background:#b9ed63;border:1.5px solid #191919;padding:7px 9px}
+.unified-coin .coin-meta{margin:0;color:#514b40;font-size:12px;min-height:32px;gap:5px}
+.unified-coin .coin-meta strong{color:#191919}
+.unified-coin .coin-story,.unified-coin .market-panel{margin:0;border-radius:10px;min-width:0}
+.unified-coin .coin-story{background:#fff9eb;padding:12px}
+.unified-coin .story-preview{margin:8px 0;min-height:4.4em}
+.unified-coin .release-story-details{border-top:1px solid #ded6c6;padding-top:10px;margin-top:8px}
+.unified-coin .release-story-details summary{font-size:13px;font-weight:800;cursor:pointer;line-height:1.5;text-underline-offset:3px}
+.unified-coin .release-story-details[open] summary{margin-bottom:10px}
+.unified-coin .release-story-body p{margin:9px 0;line-height:1.7}
+.unified-coin .market-panel{background:#fff9eb;padding:11px}
+.unified-coin .market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.unified-coin .market-cell{padding:10px 8px;min-height:64px}
+.unified-coin .market-cell strong{font-size:clamp(13px,2vw,17px)}
+.unified-coin .market-status{min-height:2.7em;line-height:1.45}
+.unified-coin .market-status[data-market-state="ready"]{color:#267149}
+.unified-coin .market-status[data-market-state="error"],.unified-coin .market-status[data-market-state="stale"]{color:#8a4a16}
+.unified-coin .chart-details iframe{height:320px}
+.unified-coin .contract-block{border-top:1px solid #ded6c6;padding-top:8px}
+.unified-coin .address{font-size:11px;line-height:1.5;white-space:normal;overflow-wrap:anywhere;user-select:all}
+.unified-coin .catalog-copy{min-width:65px;flex-shrink:0;max-width:40%}
+.unified-coin .verification-note{font-size:11px;margin:7px 0 0;color:#625d52}
+.unified-coin .coin-actions{margin:0;gap:8px}
+.unified-coin .coin-links{display:grid;grid-template-columns:1fr;gap:8px;margin:0}
+.unified-coin .coin-links a{text-align:center;border:2px solid #191919;border-radius:8px;white-space:normal;font-size:13px;font-weight:800;text-decoration:none;padding:10px 8px;line-height:1.2}
+.unified-coin .coin-links .btn{background:#b9ed63;box-shadow:2px 2px #191919}
+.unified-coin .coin-links .explorer{background:#c5b2ff;box-shadow:2px 2px #191919}
+.unified-coin summary:focus-visible{outline:3px solid #8154db;outline-offset:3px}
+@media(max-width:930px){#collection .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#collection .cards{grid-template-columns:1fr;gap:22px}.unified-coin>.body{padding:16px}.unified-coin .story-preview{min-height:0}.unified-coin .market-status{min-height:0}.unified-coin .market-cell strong{font-size:16px}.unified-coin .coin-meta{min-height:0}}
+@media(max-width:370px){.unified-coin>.body{padding:12px}.unified-coin .market-panel{padding:9px}.unified-coin .market-cell{padding:8px 6px}.unified-coin .market-cell strong{font-size:14px}.unified-coin .coin-heading{flex-wrap:wrap}.unified-coin .catalog-copy{max-width:100%;width:100%}}
