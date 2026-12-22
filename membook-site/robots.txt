@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mem.allwdbook.com/sitemap.xml
