@@ -1,0 +1,9 @@
+# MemBook release registry
+
+The public catalogue is rendered from `catalog-data.js`. Add each approved launch once and push to main; Cloudflare deploys automatically. No external credentials or wallet keys belong in the registry. This is not external discovery or a financial integration.
+
+**Coins:** add an object with unique `id`, `name`, `symbol`, verified Solana `mint`, `category` (Technology & AI, Politics, Sports, Viral Trends, Culture & Heritage), optional `launched` (YYYY-MM-DD), `image` (same-origin PNG/JPG/WebP/AVIF), `description` (text or localized object with en/ar/fr etc.), and `storyPath` (optional local article). Do not set `existingCard` on new releases: it is reserved for the existing rich AMMI and IFLI cards. The homepage cards, filters, count, ticker, official addresses and copy buttons then update from that record.
+
+**NFT collections:** add `id`, `name`, optional `marketSlug` (confirmed Magic Eden collection slug; omit until indexed), `coinMint` (optional matching coin address), `supply`, `image`, `description`, and `assets` (array of `name` and verified asset `address`). A collection can be displayed before Magic Eden indexes it, without an invented buy/claim URL. Update its assets array when an edition is finalized. NFT page, coin association, and trust centre display the record automatically. The existing Genesis claim engine is separate; its supply, payment, wallet, on-chain availability, and mint authority must not be changed by catalogue edits. New claim-enabled collections require an independently implemented and verified claim flow. No listing or sale is guaranteed.
+
+Always verify public asset addresses/collection identity against the chain and official marketplace before registering. Do not store private keys, recovery phrases, API secrets, payment details or unapproved assets.
