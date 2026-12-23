@@ -1,6 +1,26 @@
 /* Official MemBook release registry. Add each approved release here once. */
 window.MEMBOOK_RELEASES = {
   "schema": 1,
+  "upcoming": [
+    {
+      "id": "mystery-launch",
+      "category": "MemBook",
+      "launchAt": "2026-12-23T15:00:00Z",
+      "image": "/assets/mystery-launch.webp",
+      "description": {
+        "en": "In a world where everyone follows the crowd, one chooses a different path. A new character, a new story, a new meme. The mystery will be revealed at launch.",
+        "ar": "في عالم يتبع فيه الجميع الحشود، تختار شخصية غامضة طريقًا مختلفًا. شخصية جديدة وقصة جديدة وميم جديد. تُكشف التفاصيل عند الإطلاق.",
+        "fr": "Dans un monde où chacun suit la foule, une mystérieuse figure choisit un autre chemin. Un nouveau personnage, une nouvelle histoire, un nouveau mème. Le mystère sera dévoilé au lancement.",
+        "es": "En un mundo donde todos siguen a la multitud, una figura misteriosa elige otro camino. Un nuevo personaje, una nueva historia y un nuevo meme. El misterio se revelará en el lanzamiento.",
+        "pt-BR": "Em um mundo onde todos seguem a multidão, uma figura misteriosa escolhe outro caminho. Um novo personagem, uma nova história e um novo meme. O mistério será revelado no lançamento.",
+        "hi": "एक ऐसी दुनिया में जहाँ सभी भीड़ का अनुसरण करते हैं, एक रहस्यमय पात्र अलग रास्ता चुनता है। नया पात्र, नई कहानी, नया मीम। लॉन्च पर रहस्य खुलेगा।",
+        "id": "Di dunia tempat semua orang mengikuti kerumunan, sosok misterius memilih jalan berbeda. Karakter baru, cerita baru, meme baru. Misteri akan terungkap saat peluncuran.",
+        "vi": "Trong thế giới mà mọi người đều đi theo đám đông, một nhân vật bí ẩn chọn lối đi riêng. Nhân vật mới, câu chuyện mới, meme mới. Bí ẩn sẽ được hé lộ khi ra mắt.",
+        "tr": "Herkesin kalabalığı takip ettiği bir dünyada gizemli bir karakter farklı bir yol seçer. Yeni karakter, yeni hikâye, yeni meme. Gizem lansmanda ortaya çıkacak.",
+        "ko": "모두가 군중을 따라가는 세상에서 한 신비로운 인물은 다른 길을 택합니다. 새로운 캐릭터, 이야기, 밈이 출시와 함께 공개됩니다."
+      }
+    }
+  ],
   "coins": [
     {
       "id": "mbk",

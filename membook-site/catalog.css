@@ -72,3 +72,16 @@ header.site-header>.membook-socials>a span{min-width:0}
 @media(max-width:930px){#collection .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#collection .cards{grid-template-columns:1fr;gap:22px}.unified-coin>.body{padding:16px}.unified-coin .story-preview{min-height:0}.unified-coin .market-status{min-height:0}.unified-coin .market-cell strong{font-size:16px}.unified-coin .coin-meta{min-height:0}}
 @media(max-width:370px){.unified-coin>.body{padding:12px}.unified-coin .market-panel{padding:9px}.unified-coin .market-cell{padding:8px 6px}.unified-coin .market-cell strong{font-size:14px}.unified-coin .coin-heading{flex-wrap:wrap}.unified-coin .catalog-copy{max-width:100%;width:100%}}
+
+/* Upcoming releases use the normal release card layout with deliberately redacted artwork. */
+.upcoming-artwork{aspect-ratio:1;position:relative;overflow:hidden;border-bottom:2px solid #191919;background:#151a0b}
+.upcoming-artwork img{display:block;width:100%;height:100%;object-fit:cover}
+.upcoming-question{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.88);font-size:clamp(72px,10vw,124px);font-weight:900;text-shadow:0 4px 24px #100b00;pointer-events:none}
+.unified-coin .upcoming-tag{background:#ffda43;color:#191919}
+.upcoming-launch{display:flex;flex-direction:column;gap:7px;text-align:center;background:#191919;border:2px solid #191919;border-radius:10px;padding:14px 8px;color:#fff9eb}
+.upcoming-label{font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.07em}
+.upcoming-launch time{font-size:13px;font-weight:700}
+.upcoming-countdown{font-variant-numeric:tabular-nums;font-size:clamp(26px,4.2vw,36px);font-weight:900;color:#ffda43;line-height:1.1}
+.upcoming-countdown.upcoming-ended{font-size:16px;line-height:1.4}
+.upcoming-note{font-size:13px;font-weight:800;margin:10px 0 0;color:#524735}
+.upcoming-coin .story-preview{min-height:0}
