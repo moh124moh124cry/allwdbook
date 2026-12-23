@@ -1,27 +1,55 @@
 /* Official MemBook release registry. Add each approved release here once. */
 window.MEMBOOK_RELEASES = {
   "schema": 1,
-  "upcoming": [
+  "upcoming": [],
+  "coins": [
     {
       "id": "mystery-launch",
+      "name": "Blind Rebel",
+      "symbol": "BREBEL",
+      "mint": "HgMYtjpAFA4SGaSiKL24YpEodke8Cm3VMetKio82pump",
       "category": "MemBook",
-      "launchAt": "2026-12-23T15:00:00Z",
-      "image": "/assets/mystery-launch.webp",
+      "launched": "2026-12-23",
+      "image": "/assets/blind-rebel.webp",
+      "verification": "solscan-verified",
+      "live": true,
       "description": {
-        "en": "In a world where everyone follows the crowd, one chooses a different path. A new character, a new story, a new meme. The mystery will be revealed at launch.",
-        "ar": "في عالم يتبع فيه الجميع الحشود، تختار شخصية غامضة طريقًا مختلفًا. شخصية جديدة وقصة جديدة وميم جديد. تُكشف التفاصيل عند الإطلاق.",
-        "fr": "Dans un monde où chacun suit la foule, une mystérieuse figure choisit un autre chemin. Un nouveau personnage, une nouvelle histoire, un nouveau mème. Le mystère sera dévoilé au lancement.",
-        "es": "En un mundo donde todos siguen a la multitud, una figura misteriosa elige otro camino. Un nuevo personaje, una nueva historia y un nuevo meme. El misterio se revelará en el lanzamiento.",
-        "pt-BR": "Em um mundo onde todos seguem a multidão, uma figura misteriosa escolhe outro caminho. Um novo personagem, uma nova história e um novo meme. O mistério será revelado no lançamento.",
-        "hi": "एक ऐसी दुनिया में जहाँ सभी भीड़ का अनुसरण करते हैं, एक रहस्यमय पात्र अलग रास्ता चुनता है। नया पात्र, नई कहानी, नया मीम। लॉन्च पर रहस्य खुलेगा।",
-        "id": "Di dunia tempat semua orang mengikuti kerumunan, sosok misterius memilih jalan berbeda. Karakter baru, cerita baru, meme baru. Misteri akan terungkap saat peluncuran.",
-        "vi": "Trong thế giới mà mọi người đều đi theo đám đông, một nhân vật bí ẩn chọn lối đi riêng. Nhân vật mới, câu chuyện mới, meme mới. Bí ẩn sẽ được hé lộ khi ra mắt.",
-        "tr": "Herkesin kalabalığı takip ettiği bir dünyada gizemli bir karakter farklı bir yol seçer. Yeni karakter, yeni hikâye, yeni meme. Gizem lansmanda ortaya çıkacak.",
-        "ko": "모두가 군중을 따라가는 세상에서 한 신비로운 인물은 다른 길을 택합니다. 새로운 캐릭터, 이야기, 밈이 출시와 함께 공개됩니다."
+        "en": "In a world where everyone blindly follows the crowd, one rebel chooses his own path. A red blindfold, a golden aura, and an unbreakable spirit. Born on Solana. Created by MemBook.",
+        "ar": "في عالم يتبع فيه الجميع الحشود بلا تفكير، يختار متمرد واحد طريقه الخاص. عصابة حمراء على عينيه، وهالة ذهبية، وروح لا تنكسر. وُلد على Solana من إبداع MemBook.",
+        "fr": "Dans un monde où tous suivent aveuglément la foule, un rebelle choisit son propre chemin. Un bandeau rouge, une aura dorée et un esprit indomptable. Né sur Solana, créé par MemBook.",
+        "es": "En un mundo donde todos siguen ciegamente a la multitud, un rebelde elige su propio camino. Una venda roja, un aura dorada y un espíritu inquebrantable. Nacido en Solana, creado por MemBook.",
+        "pt-BR": "Em um mundo onde todos seguem cegamente a multidão, um rebelde escolhe seu próprio caminho. Uma venda vermelha, uma aura dourada e um espírito inabalável. Nascido na Solana, criado pelo MemBook.",
+        "hi": "जहाँ हर कोई आँख मूँदकर भीड़ के पीछे चलता है, एक विद्रोही अपनी राह चुनता है। लाल पट्टी, सुनहरी आभा और अटूट आत्मा। Solana पर जन्मा, MemBook की रचना।",
+        "id": "Di dunia tempat semua orang mengikuti kerumunan secara membabi buta, seorang pemberontak memilih jalannya sendiri. Penutup mata merah, aura emas, dan jiwa yang tak tergoyahkan. Lahir di Solana, karya MemBook.",
+        "vi": "Trong thế giới mà mọi người mù quáng đi theo đám đông, một kẻ nổi loạn chọn con đường riêng. Dải bịt mắt đỏ, hào quang vàng và tinh thần bất khuất. Ra đời trên Solana, do MemBook sáng tạo.",
+        "tr": "Herkesin kalabalığı körü körüne takip ettiği bir dünyada bir asi kendi yolunu seçer. Kırmızı göz bağı, altın bir aura ve sarsılmaz bir ruh. Solana'da doğdu, MemBook tarafından yaratıldı.",
+        "ko": "모두가 맹목적으로 군중을 따라가는 세상에서 한 반항아는 자신의 길을 선택합니다. 붉은 안대, 황금빛 아우라, 꺾이지 않는 정신. Solana에서 탄생한 MemBook의 창작물입니다."
+      },
+      "story": {
+        "en": "In a world where everyone wears a blindfold, people follow one another without knowing where they are going. One figure stands apart: a white character with a red blindfold and a golden aura. He refuses to follow the crowd and chooses his own path.\n\nHis blindfold symbolizes freedom from others’ influence, not weakness. He does not need eyes to see what others overlook. Blind Rebel represents independence, rebellion and the courage to think for yourself.\n\nBREBEL is a meme token on Solana, not a promise of financial returns.",
+        "ar": "في عالم يضع فيه الجميع عصابة على أعينهم، يتبع الناس بعضهم دون معرفة وجهتهم. لكن شخصية بيضاء بعصابة حمراء وهالة ذهبية تقف مختلفة عن الجميع. ترفض اتباع الحشود وتختار طريقها الخاص.\n\nعصابة عينيه ترمز إلى التحرر من تأثير الآخرين لا إلى الضعف. لا يحتاج إلى عينين ليدرك ما يغفل عنه غيره. يجسد Blind Rebel الاستقلال والتمرد والشجاعة في التفكير بنفسك.\n\nBREBEL عملة ميمية على Solana وليست وعدًا بعائد مالي.",
+        "fr": "Dans un monde où chacun porte un bandeau, les gens se suivent sans savoir où ils vont. Une silhouette blanche au bandeau rouge et à l’aura dorée se distingue. Elle refuse de suivre la foule et choisit sa propre voie.\n\nSon bandeau symbolise la liberté face à l’influence des autres, pas la faiblesse. Blind Rebel représente l’indépendance, la rébellion et le courage de penser par soi-même.\n\nBREBEL est un token mème sur Solana, sans promesse de rendement financier.",
+        "es": "En un mundo donde todos llevan los ojos vendados, las personas se siguen sin saber adónde van. Una figura blanca con una venda roja y un aura dorada se distingue. Se niega a seguir a la multitud y elige su propio camino.\n\nSu venda simboliza la libertad frente a la influencia de los demás, no la debilidad. Blind Rebel representa la independencia, la rebeldía y el valor de pensar por uno mismo.\n\nBREBEL es un token meme en Solana, no una promesa de rentabilidad.",
+        "pt-BR": "Em um mundo onde todos usam vendas, as pessoas seguem umas às outras sem saber para onde vão. Uma figura branca com venda vermelha e aura dourada se destaca. Ela se recusa a seguir a multidão e escolhe seu próprio caminho.\n\nSua venda simboliza a liberdade da influência alheia, não fraqueza. Blind Rebel representa independência, rebeldia e coragem de pensar por si mesmo.\n\nBREBEL é um token meme na Solana, não uma promessa de retorno financeiro.",
+        "hi": "एक ऐसी दुनिया में जहाँ सभी की आँखों पर पट्टी है, लोग बिना दिशा जाने एक-दूसरे का अनुसरण करते हैं। लाल पट्टी और सुनहरी आभा वाला एक सफेद पात्र भीड़ से अलग खड़ा है। वह अपनी राह चुनता है।\n\nउसकी पट्टी कमजोरी नहीं, दूसरों के प्रभाव से स्वतंत्रता का प्रतीक है। Blind Rebel स्वतंत्रता, विद्रोह और अपने लिए सोचने का साहस दर्शाता है।\n\nBREBEL Solana पर एक मीम टोकन है, वित्तीय लाभ का वादा नहीं।",
+        "id": "Di dunia tempat semua orang memakai penutup mata, mereka saling mengikuti tanpa tahu arah tujuan. Sosok putih dengan penutup mata merah dan aura emas tampil berbeda. Ia menolak mengikuti kerumunan dan memilih jalannya sendiri.\n\nPenutup matanya melambangkan kebebasan dari pengaruh orang lain, bukan kelemahan. Blind Rebel mewakili kemandirian, pemberontakan, dan keberanian berpikir sendiri.\n\nBREBEL adalah token meme di Solana, bukan janji keuntungan finansial.",
+        "vi": "Trong thế giới mà ai cũng bịt mắt, mọi người đi theo nhau mà không biết mình đang đi đâu. Một nhân vật trắng với dải bịt mắt đỏ và hào quang vàng đứng riêng biệt. Anh từ chối đi theo đám đông và chọn con đường riêng.\n\nDải bịt mắt tượng trưng cho sự tự do khỏi ảnh hưởng của người khác, không phải sự yếu đuối. Blind Rebel đại diện cho độc lập, nổi loạn và lòng can đảm tự suy nghĩ.\n\nBREBEL là token meme trên Solana, không phải lời hứa về lợi nhuận.",
+        "tr": "Herkesin gözlerinin bağlı olduğu bir dünyada insanlar nereye gittiklerini bilmeden birbirini takip eder. Kırmızı göz bağı ve altın aurasıyla beyaz bir karakter öne çıkar. Kalabalığı takip etmeyi reddeder ve kendi yolunu seçer.\n\nGöz bağı zayıflığı değil, başkalarının etkisinden özgürlüğü simgeler. Blind Rebel bağımsızlığı, isyanı ve kendi başına düşünme cesaretini temsil eder.\n\nBREBEL, Solana üzerinde bir meme tokenıdır; finansal getiri vaadi değildir.",
+        "ko": "모두가 안대를 착용한 세상에서 사람들은 어디로 가는지도 모른 채 서로를 따라갑니다. 붉은 안대와 황금빛 아우라를 지닌 하얀 캐릭터는 홀로 두드러집니다. 그는 군중을 따르지 않고 자신의 길을 선택합니다.\n\n그의 안대는 약함이 아니라 타인의 영향으로부터의 자유를 상징합니다. Blind Rebel은 독립, 반항, 스스로 생각할 용기를 나타냅니다.\n\nBREBEL은 Solana의 밈 토큰이며 금융 수익을 약속하지 않습니다."
+      },
+      "slogan": {
+        "en": "Blindfolded, but never blind to the truth.",
+        "ar": "معصوب العينين، لكنه لا يغفل عن الحقيقة.",
+        "fr": "Les yeux bandés, mais jamais aveugle à la vérité.",
+        "es": "Con los ojos vendados, pero nunca ciego a la verdad.",
+        "pt-BR": "De olhos vendados, mas nunca cego à verdade.",
+        "hi": "आँखों पर पट्टी है, पर सच्चाई से कभी अंधा नहीं।",
+        "id": "Mata tertutup, tetapi tak pernah buta terhadap kebenaran.",
+        "vi": "Bịt mắt, nhưng không bao giờ mù quáng trước sự thật.",
+        "tr": "Gözleri bağlı, ama gerçeğe asla kör değil.",
+        "ko": "눈은 가렸지만 진실에는 결코 눈멀지 않는다."
       }
-    }
-  ],
-  "coins": [
+    },
     {
       "id": "mbk",
       "name": "MemBook",
