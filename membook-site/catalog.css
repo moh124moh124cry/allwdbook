@@ -107,6 +107,11 @@ header.site-header>.membook-socials>a span{min-width:0}
 .unified-coin .trade-sleeve-buy{background:#bd410f;border:1px solid #92330e;border-radius:26px 26px 26px 5px;color:#fff;box-shadow:0 3px 0 #8d2e0a}
 .unified-coin .trade-sleeve-chart{background:#fffdf2;border:1.5px solid #a47a32;border-radius:9px;color:#352b18}
 .unified-coin .trade-sleeve-x{background:#d6e8d5;color:#254c34;border:1px solid #82a684;border-radius:50%;font-size:20px!important}
+.unified-coin .trade-sleeve-fallback{margin:12px 0 0;font-size:11px;line-height:1.45;color:#5b4d3a}
+.unified-coin .trade-sleeve-fallback summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.unified-coin .trade-sleeve-fallback p{margin:6px 0}
+.unified-coin .trade-sleeve-url{display:block;max-width:100%;overflow-wrap:anywhere;user-select:all;padding:6px;background:#fffdf3;border-radius:5px}
+.unified-coin .trade-sleeve-fallback .catalog-copy{margin-top:6px;max-width:100%;min-height:36px}
 .unified-coin .trade-sleeve-risk{color:#6a5742;font-size:11px;line-height:1.45;margin:12px 0 0}
 @media (min-width:621px) and (max-width:760px),(min-width:931px) and (max-width:1100px),(max-width:350px){.unified-coin .trade-sleeve-actions{grid-template-columns:minmax(0,1fr) 38px}.unified-coin .trade-sleeve-buy{grid-column:1/-1}.unified-coin .trade-sleeve-chart{grid-column:1}.unified-coin .trade-sleeve-x{grid-column:2}}
 @media(max-width:370px){.unified-coin .trade-sleeve{padding:12px}.unified-coin .trade-sleeve-heading{gap:8px}}

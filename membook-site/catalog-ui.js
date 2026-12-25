@@ -31,6 +31,8 @@
   const make=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el;};
   const link=(title,url,cls='')=>{const a=make('a',cls,title);a.href=url;if(url.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer';}return a;};
   const pump=c=>'https://pump.fun/coin/'+c.mint, explorer=c=>'https://solscan.io/token/'+c.mint, market=c=>'https://magiceden.io/marketplace/'+c.marketSlug;
+  // The official www web entry redirects to the specific coin; copy the Solana web URL if Android opens the app.
+  const pumpWeb=c=>'https://www.pump.fun/coin/'+encodeURIComponent(c.mint), pumpBrowser=c=>'https://solana.pump.fun/coin/'+encodeURIComponent(c.mint);
   const chain=a=>'https://explorer.solana.com/address/'+a.address;
   const localText=(value,lang)=>typeof value==='string'?value:(value&&typeof value==='object'?(value[lang]||value.en||''):'');
   const addArtwork=(parent,src,alt)=>{if(path(src)&&/\.(?:png|jpe?g|webp|avif)$/i.test(src)){const img=make('img','catalog-art');img.src=src;img.alt=alt;img.loading='lazy';img.width=360;img.height=360;parent.append(img);}};
@@ -42,6 +44,18 @@
   function homeArtwork(article,c){const img=make('img','catalog-art');img.width=360;img.height=360;img.loading='lazy';img.decoding='async';img.alt=c.name;img.src=safeCoinImage(c.image)?c.image:'/icon-512.png';img.addEventListener('error',()=>{if(!img.src.endsWith('/icon-512.png'))img.src='/icon-512.png';},{once:true});article.append(img);}
   // A single purchase sleeve for every public release, in every supported language.
   const purchaseCopy={"en":["How to buy","SOLANA · PUMP.FUN","Get a Solana wallet.","Use Phantom, Solflare or another compatible wallet.","Have SOL ready.","Keep enough for your chosen amount and network fees.","Open Pump.fun.","Verify the official mint before approving any transaction.","Check the chart.","Follow the market and official updates.","BUY","CHART","Meme coins can lose all value. No returns are guaranteed."],"ar":["طريقة الشراء","SOLANA · PUMP.FUN","احصل على محفظة Solana.","استخدم Phantom أو Solflare أو محفظة متوافقة.","جهّز SOL.","احتفظ بما يكفي للمبلغ الذي تختاره ورسوم الشبكة.","افتح Pump.fun.","تحقق من عنوان العملة الرسمي قبل تأكيد أي معاملة.","تابع الرسم البياني.","تابع السوق والتحديثات الرسمية.","شراء","الرسم البياني","قد تفقد العملات الميمية كامل قيمتها. لا توجد أرباح مضمونة."],"fr":["Comment acheter","SOLANA · PUMP.FUN","Choisissez un portefeuille Solana.","Phantom, Solflare ou un autre portefeuille compatible.","Préparez du SOL.","Prévoyez le montant choisi et les frais de réseau.","Ouvrez Pump.fun.","Vérifiez l’adresse officielle avant toute transaction.","Consultez le graphique.","Suivez le marché et les annonces officielles.","ACHETER","GRAPHIQUE","Les meme coins peuvent perdre toute leur valeur. Aucun rendement garanti."],"es":["Cómo comprar","SOLANA · PUMP.FUN","Consigue una cartera Solana.","Usa Phantom, Solflare u otra cartera compatible.","Prepara SOL.","Reserva el importe elegido y las comisiones de red.","Abre Pump.fun.","Verifica la dirección oficial del token antes de confirmar.","Consulta el gráfico.","Sigue el mercado y las noticias oficiales.","COMPRAR","GRÁFICO","Las memecoins pueden perder todo su valor. No se garantizan rendimientos."],"pt-BR":["Como comprar","SOLANA · PUMP.FUN","Escolha uma carteira Solana.","Use Phantom, Solflare ou outra carteira compatível.","Tenha SOL disponível.","Reserve o valor escolhido e as taxas da rede.","Abra Pump.fun.","Verifique o endereço oficial do token antes de confirmar.","Veja o gráfico.","Acompanhe o mercado e os anúncios oficiais.","COMPRAR","GRÁFICO","Memecoins podem perder todo o valor. Não há retorno garantido."],"hi":["कैसे खरीदें","SOLANA · PUMP.FUN","Solana वॉलेट चुनें।","Phantom, Solflare या कोई संगत वॉलेट इस्तेमाल करें।","SOL तैयार रखें।","चुनी गई राशि और नेटवर्क शुल्क के लिए पर्याप्त SOL रखें।","Pump.fun खोलें।","लेनदेन की पुष्टि करने से पहले आधिकारिक मिंट पता जाँचें।","चार्ट देखें।","बाज़ार और आधिकारिक अपडेट देखें।","खरीदें","चार्ट","मीम कॉइन का पूरा मूल्य समाप्त हो सकता है। किसी रिटर्न की गारंटी नहीं है।"],"id":["Cara membeli","SOLANA · PUMP.FUN","Siapkan dompet Solana.","Gunakan Phantom, Solflare atau dompet yang kompatibel.","Siapkan SOL.","Sediakan jumlah pilihan Anda dan biaya jaringan.","Buka Pump.fun.","Verifikasi alamat mint resmi sebelum menyetujui transaksi.","Lihat grafik.","Ikuti pasar dan kabar resmi.","BELI","GRAFIK","Koin meme bisa kehilangan seluruh nilainya. Tidak ada imbal hasil yang dijamin."],"vi":["Cách mua","SOLANA · PUMP.FUN","Chuẩn bị ví Solana.","Dùng Phantom, Solflare hoặc ví tương thích.","Chuẩn bị SOL.","Có đủ SOL cho số tiền đã chọn và phí mạng.","Mở Pump.fun.","Kiểm tra địa chỉ mint chính thức trước khi xác nhận.","Xem biểu đồ.","Theo dõi thị trường và thông báo chính thức.","MUA","BIỂU ĐỒ","Meme coin có thể mất toàn bộ giá trị. Không đảm bảo lợi nhuận."],"tr":["Nasıl alınır","SOLANA · PUMP.FUN","Bir Solana cüzdanı edinin.","Phantom, Solflare veya uyumlu bir cüzdan kullanın.","SOL hazırlayın.","Seçtiğiniz miktar ve ağ ücretleri için yeterli SOL bulundurun.","Pump.fun’u açın.","İşlemi onaylamadan önce resmi mint adresini doğrulayın.","Grafiği inceleyin.","Piyasayı ve resmi güncellemeleri takip edin.","SATIN AL","GRAFİK","Meme coinler tüm değerini kaybedebilir. Getiri garantisi yoktur."],"ko":["구매 방법","SOLANA · PUMP.FUN","Solana 지갑을 준비하세요.","Phantom, Solflare 또는 호환 지갑을 사용하세요.","SOL을 준비하세요.","선택한 금액과 네트워크 수수료를 확보하세요.","Pump.fun을 여세요.","거래 승인 전에 공식 민트 주소를 확인하세요.","차트를 확인하세요.","시장과 공식 소식을 확인하세요.","구매","차트","밈 코인은 모든 가치를 잃을 수 있습니다. 수익을 보장하지 않습니다."]};
+  const tradeFallback={
+    en:['App opens its home screen?','Copy trading link','Paste this link into your browser.'],
+    ar:['هل يفتح التطبيق الصفحة الرئيسية؟','نسخ رابط التداول','الصق هذا الرابط في متصفحك.'],
+    fr:['L’application ouvre son accueil ?','Copier le lien de trading','Collez ce lien dans votre navigateur.'],
+    es:['¿La app abre su inicio?','Copiar enlace de trading','Pega este enlace en tu navegador.'],
+    'pt-BR':['O app abre a tela inicial?','Copiar link de negociação','Cole este link no navegador.'],
+    hi:['ऐप होम स्क्रीन खोलता है?','ट्रेडिंग लिंक कॉपी करें','यह लिंक अपने ब्राउज़र में पेस्ट करें।'],
+    id:['Aplikasi membuka beranda?','Salin tautan perdagangan','Tempel tautan ini di browser Anda.'],
+    vi:['Ứng dụng mở trang chủ?','Sao chép liên kết giao dịch','Dán liên kết này vào trình duyệt.'],
+    tr:['Uygulama ana ekranı mı açıyor?','İşlem bağlantısını kopyala','Bu bağlantıyı tarayıcınıza yapıştırın.'],
+    ko:['앱이 홈 화면을 여나요?','거래 링크 복사','이 링크를 브라우저에 붙여넣으세요.']
+  };
   function purchaseGuide(c,lang,marketPanel){
     const q=purchaseCopy[lang]||purchaseCopy.en,guide=make('section','trade-sleeve'),heading=make('div','trade-sleeve-heading'),intro=make('div'),title=make('h3','',q[0]);
     title.id='purchase-heading-'+c.id;guide.setAttribute('aria-labelledby',title.id);guide.dataset.mint=c.mint;
@@ -50,11 +64,16 @@
     const list=make('ol','trade-sleeve-steps');
     for(let i=0;i<4;i++){const row=make('li'),num=make('span','trade-sleeve-number',String(i+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');num.dir='ltr';const copy=make('span');copy.append(make('strong','',q[2+i*2]),document.createTextNode(' '+q[3+i*2]));row.append(num,copy);list.append(row);}
     guide.append(list);
-    const actions=make('div','trade-sleeve-actions'),buy=link(q[10]+' $'+c.symbol+' ↗',pump(c),'trade-sleeve-buy');buy.dir='auto';buy.dataset.coinMint=c.mint;
+    const actions=make('div','trade-sleeve-actions'),buy=link(q[10]+' $'+c.symbol+' ↗',pumpWeb(c),'trade-sleeve-buy');buy.dir='auto';buy.dataset.coinMint=c.mint;
     const chart=link(q[11]+' ↓',marketPanel?'#market-heading-'+c.id:'https://dexscreener.com/solana/'+encodeURIComponent(c.mint),'trade-sleeve-chart');
     if(marketPanel)chart.addEventListener('click',()=>{const details=marketPanel.querySelector('.chart-details');if(details)details.open=true;});
     const x=link('𝕏','https://x.com/MemBookGlobal','trade-sleeve-x');x.setAttribute('aria-label','X @MemBookGlobal');
-    actions.append(buy,chart,x);guide.append(actions,make('p','trade-sleeve-risk',q[12]));return guide;
+    actions.append(buy,chart,x);
+    const f=tradeFallback[lang]||tradeFallback.en,w=words(lang),fallback=make('details','trade-sleeve-fallback');
+    const url=make('code','trade-sleeve-url',pumpBrowser(c));url.dir='ltr';url.setAttribute('translate','no');
+    const status=make('p','catalog-copy-status');status.setAttribute('role','status');
+    fallback.append(make('summary','',f[0]),make('p','',f[2]),url,copyControl(url,f[1],w,status),status);
+    guide.append(actions,fallback,make('p','trade-sleeve-risk',q[12]));return guide;
   }
   function coinTools(c,lang,t){const wrap=make('div'),row=make('div','coin-actions'),favorite=make('button'),share=make('button'),result=make('p','share-result');result.hidden=true;result.setAttribute('role','status');favorite.type=share.type='button';
     const key='membook-favorite-'+c.mint;let saved=false;try{saved=localStorage.getItem(key)==='1'}catch{}
