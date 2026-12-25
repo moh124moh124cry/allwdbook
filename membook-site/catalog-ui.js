@@ -33,6 +33,34 @@
   const explorer=c=>'https://solscan.io/token/'+c.mint, market=c=>'https://magiceden.io/marketplace/'+c.marketSlug;
   // The official www web entry redirects to the specific coin; copy the Solana web URL if Android opens the app.
   const pumpWeb=c=>'https://www.pump.fun/coin/'+encodeURIComponent(c.mint), pumpBrowser=c=>'https://solana.pump.fun/coin/'+encodeURIComponent(c.mint);
+  // Pump's own coin-page mobile banner uses join.pump.fun/HSag with both
+  // deep_link_value and mint. Its Android response opens the official package
+  // using pump://?… and a browser_fallback_url. Open directly on a user tap.
+  const pumpAppLink=c=>{
+    const web=pumpBrowser(c),q=new URLSearchParams({
+      pid:'web_retail',c:'app_banner',af_adset:'app_banner_2025_10',
+      af_ad:'legacy_banner',af_sub1:'xp_23ay4e',af_sub2:'placement:home_bottom',
+      af_web_dp:web,af_android_url:web,af_ios_url:web,
+      deep_link_value:c.mint,af_dp:'pump://',mint:c.mint
+    });
+    return 'https://join.pump.fun/HSag?'+q.toString();
+  };
+  const pumpAndroidLink=c=>{
+    const web=pumpBrowser(c),q=new URLSearchParams({
+      af_ad:'legacy_banner',af_adset:'app_banner_2025_10',af_android_url:web,
+      af_deeplink:'true',af_dp:'pump://',af_ios_url:web,af_sub1:'xp_23ay4e',
+      af_sub2:'placement:home_bottom',campaign:'app_banner',
+      deep_link_value:c.mint,media_source:'web_retail',mint:c.mint
+    });
+    return 'intent://?'+q.toString()+'#Intent;scheme=pump;package=com.batonresearch.pump;S.browser_fallback_url='+encodeURIComponent(web)+';end';
+  };
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  const isMobileApple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const pumpBuy=c=>{
+    // Preserve IFLI's existing path: the owner verified it opens the correct app screen.
+    if(isAndroid&&c.mint==='BUX24ct1DHscaruLv3dxquMeTsMiBXRyJdJBYwxTpump')return pumpWeb(c);
+    return isAndroid?pumpAndroidLink(c):isMobileApple?pumpAppLink(c):pumpWeb(c);
+  };
   const chain=a=>'https://explorer.solana.com/address/'+a.address;
   const localText=(value,lang)=>typeof value==='string'?value:(value&&typeof value==='object'?(value[lang]||value.en||''):'');
   const addArtwork=(parent,src,alt)=>{if(path(src)&&/\.(?:png|jpe?g|webp|avif)$/i.test(src)){const img=make('img','catalog-art');img.src=src;img.alt=alt;img.loading='lazy';img.width=360;img.height=360;parent.append(img);}};
@@ -64,7 +92,7 @@
     const list=make('ol','trade-sleeve-steps');
     for(let i=0;i<4;i++){const row=make('li'),num=make('span','trade-sleeve-number',String(i+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');num.dir='ltr';const copy=make('span');copy.append(make('strong','',q[2+i*2]),document.createTextNode(' '+q[3+i*2]));row.append(num,copy);list.append(row);}
     guide.append(list);
-    const actions=make('div','trade-sleeve-actions'),buy=link(q[10]+' $'+c.symbol+' ↗',pumpWeb(c),'trade-sleeve-buy');buy.dir='auto';buy.dataset.coinMint=c.mint;
+    const actions=make('div','trade-sleeve-actions'),buy=link(q[10]+' $'+c.symbol+' ↗',pumpBuy(c),'trade-sleeve-buy');buy.dir='auto';buy.dataset.coinMint=c.mint;if(isAndroid||isMobileApple)buy.removeAttribute('target');
     const chart=link(q[11]+' ↓',marketPanel?'#market-heading-'+c.id:'https://dexscreener.com/solana/'+encodeURIComponent(c.mint),'trade-sleeve-chart');
     if(marketPanel)chart.addEventListener('click',()=>{const details=marketPanel.querySelector('.chart-details');if(details)details.open=true;});
     const x=link('𝕏','https://x.com/MemBookGlobal','trade-sleeve-x');x.setAttribute('aria-label','X @MemBookGlobal');
@@ -73,6 +101,10 @@
     const url=make('code','trade-sleeve-url',pumpBrowser(c));url.dir='ltr';url.setAttribute('translate','no');
     const status=make('p','catalog-copy-status');status.setAttribute('role','status');
     fallback.append(make('summary','',f[0]),make('p','',f[2]));
+    if(isAndroid||isMobileApple){
+      const appLabel={en:'Open in Pump.fun app',ar:'فتح في تطبيق Pump.fun',fr:'Ouvrir dans Pump.fun',es:'Abrir en la app Pump.fun','pt-BR':'Abrir no app Pump.fun',hi:'Pump.fun ऐप में खोलें',id:'Buka di aplikasi Pump.fun',vi:'Mở trong ứng dụng Pump.fun',tr:'Pump.fun uygulamasında aç',ko:'Pump.fun 앱에서 열기'}[lang]||'Open in Pump.fun app';
+      const app=link(appLabel,pumpAppLink(c),'trade-sleeve-chrome');app.removeAttribute('target');fallback.append(app,make('br'));
+    }
     if(/Android/i.test(navigator.userAgent)){
       const chromeLabel={en:'Open in Chrome',ar:'فتح في Chrome',fr:'Ouvrir dans Chrome',es:'Abrir en Chrome','pt-BR':'Abrir no Chrome',hi:'Chrome में खोलें',id:'Buka di Chrome',vi:'Mở trong Chrome',tr:'Chrome’da aç',ko:'Chrome에서 열기'}[lang]||'Open in Chrome';
       const destination=pumpBrowser(c),intent='intent://'+destination.slice('https://'.length)+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(destination)+';end';
