@@ -110,6 +110,7 @@ header.site-header>.membook-socials>a span{min-width:0}
 .unified-coin .trade-sleeve-fallback{margin:12px 0 0;font-size:11px;line-height:1.45;color:#5b4d3a}
 .unified-coin .trade-sleeve-fallback summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .unified-coin .trade-sleeve-fallback p{margin:6px 0}
+.unified-coin .trade-sleeve-chrome{display:inline-block;font-weight:800;padding:6px 0;color:#26513a;text-decoration:underline;text-underline-offset:2px}
 .unified-coin .trade-sleeve-url{display:block;max-width:100%;overflow-wrap:anywhere;user-select:all;padding:6px;background:#fffdf3;border-radius:5px}
 .unified-coin .trade-sleeve-fallback .catalog-copy{margin-top:6px;max-width:100%;min-height:36px}
 .unified-coin .trade-sleeve-risk{color:#6a5742;font-size:11px;line-height:1.45;margin:12px 0 0}

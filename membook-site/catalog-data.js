@@ -59,6 +59,7 @@ window.MEMBOOK_RELEASES = {
       "launched": "2026-12-22",
       "image": "/icon-512.png",
       "verification": "publisher-provided",
+      "live": true,
       "description": {
         "en": "The MemBook brand token, inspired by global events, meme culture and digital collectibles.",
         "ar": "عملة هوية MemBook، مستوحاة من الأحداث العالمية وثقافة الميمات والمقتنيات الرقمية.",
@@ -96,7 +97,7 @@ window.MEMBOOK_RELEASES = {
       "mint": "26hHbyPvZYjiKMLs5dXtFbv2soequPkPSbij2S2npump",
       "category": "Viral Trends",
       "launched": "2026-12-18",
-      "image": "https://membook.pages.dev/ammi.jpg",
+      "image": "/ammi.jpg",
       "story": {
         "en": "Inspired by a real man in a small town in southwestern Tunisia, Ammi Blue captures the spirit of someone loved by his community. At his local café, people of all ages gather to hear his humorous tales of travel and his lively commentary on political and sporting events.\n\nHe lives with a skin condition and faces difficult living circumstances. He works when opportunities arise, while his small family sometimes relies on assistance to meet everyday needs. Despite these challenges, humor helps him cope and brings smiles to those around him.\n\n$AMMI is a tribute to his humor, resilience and human dignity.",
         "ar": "استُلهمت شخصية عمّي بلو من رجل حقيقي يعيش في بلدة صغيرة بجنوب غرب تونس ويحظى بمحبة سكانها. في المقهى المحلي، يجتمع حوله أشخاص من مختلف الأعمار ليستمعوا إلى حكايات أسفاره الطريفة وتحليلاته للأحداث السياسية والرياضية بأسلوبه الفكاهي الخاص.\n\nيعيش عمّي بلو مع حالة جلدية ويواجه ظروفًا معيشية صعبة. يعمل عندما تتاح له الفرصة، فيما تعتمد أسرته الصغيرة أحيانًا على المساعدات لتلبية احتياجاتها اليومية. ومع ذلك، يجد في الفكاهة وسيلة للتخفيف من صعوباته ورسم الابتسامة على وجوه من حوله.\n\nولدت فكرة $AMMI تقديرًا لروحه المرحة وصموده وكرامته الإنسانية.",
@@ -109,6 +110,7 @@ window.MEMBOOK_RELEASES = {
         "tr": "Ammi Blue, Tunus’un güneybatısındaki küçük bir kasabada yaşayan ve çevresi tarafından sevilen gerçek bir insandan ilham alıyor. Mahalle kahvesinde her yaştan insan, onun eğlenceli seyahat hikâyelerini ve siyaset ile spor gündemine dair esprili yorumlarını dinlemek için bir araya geliyor.\n\nBir cilt rahatsızlığıyla yaşıyor ve geçim sıkıntılarıyla mücadele ediyor. Fırsat buldukça çalışıyor; küçük ailesi ise günlük ihtiyaçlarını karşılamak için zaman zaman yardıma ihtiyaç duyuyor. Tüm bu zorluklara rağmen mizah, onun hayata tutunmasına ve çevresindekileri gülümsetmesine yardımcı oluyor.\n\n$AMMI onun mizahına, dayanıklılığına ve insan onuruna bir saygı duruşudur.",
         "ko": "Ammi Blue는 튀니지 남서부의 작은 마을에서 주민들의 사랑을 받는 실존 인물에게서 영감을 받았습니다. 동네 카페에서는 다양한 연령대의 사람들이 모여 그의 재미있는 여행 이야기와 정치 및 스포츠 소식에 대한 유쾌한 이야기를 듣습니다.\n\n그는 피부 질환과 생활고를 겪고 있습니다. 일할 기회가 있을 때마다 일하지만, 그의 작은 가족은 일상생활에 필요한 것을 마련하기 위해 때때로 도움을 받기도 합니다. 이런 어려움 속에서도 유머는 그가 힘든 시간을 이겨 내고 주변 사람들에게 미소를 선사하는 데 도움이 됩니다.\n\n$AMMI는 그의 유머와 회복력, 인간으로서의 존엄에 대한 헌사입니다."
       },
+      "live": true,
       "description": {
         "en": "A tribute to the humour and resilience of a beloved Tunisian storyteller.",
         "ar": "تحية لروح الدعابة والصمود لدى حكواتي تونسي محبوب في مجتمعه.",
@@ -154,6 +156,7 @@ window.MEMBOOK_RELEASES = {
         "tr": "Cezayir Sahrası’nın yağmurun az, iklimin sert olduğu bazı bölgelerinde, atalar yaratıcı geleneksel su mühendisliği sayesinde kurak toprakları yemyeşil vahalara dönüştürdüler.\n\nYerel olarak Ifli adı verilen bir sulama sistemi geliştirdiler. Elle kazılan yeraltı tünelleri ve kanallar dikkatle hesaplanmış eğimlere sahipti. Su, pompa veya elektrik olmadan yerçekimiyle doğal olarak akıyordu. Dikey kuyular havalandırmayı ve bakımı kolaylaştırıyor, suyu buharlaşmadan korumaya yardımcı oluyordu.\n\nYeryüzüne çıkan su, Madjen adı verilen taş havuzlarda depolanıyor ve akışı düzenlendikten sonra geleneksel kanallarla bahçelere, tarlalara ve hurma ağaçlarına ulaştırılıyordu. Yerleşimler sel riskini azaltmak ve verimli alçak arazileri tarıma ayırmak için kayalık yüksek kesimlerde inşa edildi.\n\nBu deha toplumsal bir nitelik de taşıyordu. Touiza geleneği kanal temizliği ve bakımı için toplumu bir araya getirirken, Nouba sistemi ailelere belirlenmiş zamanlarda su payları ayırarak adil dağılımı ve tasarruflu kullanımı teşvik ediyordu.\n\nSistemin yerel Amazigh söz dağarcığı, atalardan kalan değerli bilginin belleğini koruyor; Cezayir halkının topraklarıyla bağını, yaratıcılığını ve doğaya uyum sağlama gücünü yansıtıyor.\n\nAtalar modern teknoloji olmadan becerileri, zekâları ve dayanışmalarıyla çözümler ürettiler. Bu hikâyeden doğan IFLI OASIS ($IFLI), Cezayir mirasına, Amazigh bilgisine ve kuşaklar boyunca aktarılan geleneksel mühendisliğe saygı duyan kültürel bir meme coindir.\n\nBu, suyun, yaşamın ve insan zekâsının hikâyesidir. Çöl, yaşamın imkânsız olduğu bir yer değil; yaratıcılığın ve direncin yurdudur.",
         "ko": "비가 드물고 기후가 혹독한 알제리 사하라의 일부 지역에서 조상들은 독창적인 전통 물 관리 기술을 통해 메마른 땅을 생명력 넘치는 녹색 오아시스로 바꾸었습니다.\n\n그들은 지역에서 Ifli라고 알려진 관개 시스템을 개발했습니다. 정교하게 계산한 경사를 따라 지하 터널과 수로를 손으로 파서 펌프나 전기 없이 중력만으로 물이 흐르게 했습니다. 수직 우물은 환기와 유지 관리를 돕고 물의 증발을 줄이는 데 기여했습니다.\n\n지표면에 나온 물은 Madjen이라고 불리는 석조 저수조에 모여 저장되고 유량이 조절된 뒤 전통 수로를 통해 정원, 밭, 대추야자 나무로 이어졌습니다. 거주지는 홍수 위험을 줄이고 비옥한 저지대를 농업에 활용하기 위해 높은 암석 지대에 건설되었습니다.\n\n이러한 지혜는 사회적으로도 나타났습니다. Touiza 전통은 공동체가 함께 수로를 청소하고 관리하도록 했으며, Nouba 제도는 정해진 시간에 가족들에게 물을 배분하여 공정한 분배와 절약을 장려했습니다.\n\n이 시스템의 지역 아마지그 어휘는 조상의 소중한 지식을 보존하고 알제리 사람들과 땅 사이의 유대, 자연과 조화롭게 살아가는 창의성과 적응력을 보여줍니다.\n\n현대 기술 없이도 조상들은 기술, 지혜, 연대로 해결책을 만들어 냈습니다. 이 이야기에서 탄생한 IFLI OASIS ($IFLI)는 알제리 문화유산, 아마지그 지식, 세대를 이어 온 전통 공학을 기리는 문화 밈 코인입니다.\n\n이것은 물과 생명, 인간의 지혜에 관한 이야기입니다. 사막은 생존이 불가능한 곳이 아니라 창의성과 회복력의 터전입니다."
       },
+      "live": true,
       "description": {
         "en": "Inspired by the ancestral water engineering of the Algerian Sahara.",
         "ar": "مستوحاة من عبقرية هندسة المياه لدى الأجداد في الصحراء الجزائرية.",
